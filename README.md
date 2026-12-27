@@ -26,13 +26,13 @@
           },
           colors: {
             bp: {
-              bg: '#071529',
-              card: '#0d213d',
-              panel: '#132d54',
-              border: '#1e4278',
-              blue: '#1d6fe8',
+              bg: '#060e1c',
+              card: '#0b172c',
+              panel: '#10213d',
+              border: '#1c355e',
+              blue: '#2563eb',
               cyan: '#38bdf8',
-              text: '#f0f9ff',
+              text: '#f1f5f9',
               muted: '#94a3b8',
             }
           }
@@ -47,22 +47,40 @@
       margin: 0;
       padding: 0;
       height: 100%;
-      background-color: #071529;
-      color: #f0f9ff;
+      background-color: #050c18;
+      color: #f1f5f9;
       font-family: 'Noto Sans Thai', sans-serif;
+      -webkit-font-smoothing: antialiased;
     }
 
+    /* Ultra-Clean Minimalist Midnight Navy Surface */
     .bp-grid {
-      background-image:
-        linear-gradient(to right, rgba(30, 66, 120, 0.18) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(30, 66, 120, 0.18) 1px, transparent 1px);
-      background-size: 26px 26px;
+      background-color: #050c18;
+      background-image: radial-gradient(circle at 0% 0%, rgba(37, 99, 235, 0.09), transparent 52%);
     }
 
-    .slide-scroll::-webkit-scrollbar { width: 5px; }
-    .slide-scroll::-webkit-scrollbar-track { background: #071529; }
-    .slide-scroll::-webkit-scrollbar-thumb { background: #1e4278; border-radius: 9999px; }
-    .slide-scroll::-webkit-scrollbar-thumb:hover { background: #38bdf8; }
+    /* Featherweight Frosted Glass for 3D HUD */
+    .glass-panel {
+      background: rgba(5, 12, 24, 0.64);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 8px 24px rgba(2, 6, 16, 0.22);
+    }
+
+    /* Minimal Hairline Row & Subtle Surface */
+    .min-surface {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .min-divider {
+      border-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .slide-scroll::-webkit-scrollbar { width: 3px; }
+    .slide-scroll::-webkit-scrollbar-track { background: transparent; }
+    .slide-scroll::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.16); border-radius: 9999px; }
+    .slide-scroll::-webkit-scrollbar-thumb:hover { background: rgba(56, 189, 248, 0.45); }
 
     #viewport-wrap {
       flex: 1;
@@ -83,210 +101,292 @@
     }
     #canvas-container:active { cursor: grabbing; }
 
+    /* Smooth Toggle for 3D Viewport UI Chrome */
+    .hud-chrome {
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+    #viewport-wrap.ui-hidden .hud-chrome {
+      opacity: 0 !important;
+      pointer-events: none !important;
+      transform: translateY(-4px);
+    }
+    #viewport-wrap.ui-hidden .hud-chrome-bottom {
+      transform: translateY(6px);
+    }
+    #viewport-wrap.ui-hidden #labels-layer,
+    #viewport-wrap.ui-hidden #layer-labels-layer,
+    #viewport-wrap.ui-hidden #leader-svg {
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+
     input[type="range"].bp-slider {
       -webkit-appearance: none;
       appearance: none;
-      background: #132d54;
-      height: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      height: 3px;
       border-radius: 9999px;
       outline: none;
-      border: 1px solid #1e4278;
     }
     input[type="range"].bp-slider::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 16px;
-      height: 16px;
+      width: 13px;
+      height: 13px;
       border-radius: 50%;
-      background: #38bdf8;
+      background: #ffffff;
       cursor: pointer;
-      border: 2px solid #f0f9ff;
+      border: 2px solid #38bdf8;
+      box-shadow: 0 1px 6px rgba(2, 6, 16, 0.4);
     }
 
     .callout-pin {
       position: absolute;
       transform: translate(-50%, -100%);
       pointer-events: none;
-      background: rgba(7, 21, 41, 0.88);
-      border: 1px solid rgba(56, 189, 248, 0.7);
-      color: #f0f9ff;
-      padding: 3px 8px;
-      border-radius: 6px;
+      background: rgba(5, 12, 24, 0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #f8fafc;
+      padding: 3px 10px;
+      border-radius: 9999px;
       font-size: 11px;
-      font-weight: 500;
+      font-weight: 400;
+      letter-spacing: 0.01em;
       white-space: nowrap;
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
+      transition: opacity 0.2s ease;
     }
     .callout-dot {
-      width: 7px;
-      height: 7px;
+      width: 5px;
+      height: 5px;
       border-radius: 50%;
       flex-shrink: 0;
     }
 
-    /* Dynamic Explode Layer Callout Cards */
+    /* Dynamic Explode Layer Callout Cards (Minimalist) */
     .layer-callout {
       position: absolute;
       pointer-events: auto;
-      background: rgba(7, 21, 41, 0.9);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      border-radius: 9px;
-      padding: 6px 9px;
-      width: 215px;
+      background: rgba(5, 12, 24, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      padding: 7px 10px;
+      width: 214px;
       max-width: 34vw;
-      color: #f0f9ff;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.38);
-      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+      color: #f8fafc;
+      box-shadow: 0 8px 20px rgba(2, 6, 16, 0.28);
+      transition: border-color 0.16s ease, background-color 0.16s ease, opacity 0.2s ease;
       cursor: pointer;
     }
     .layer-callout:hover {
-      background: rgba(13, 33, 61, 0.98);
-      border-color: #38bdf8;
-      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.5), 0 8px 22px rgba(0, 0, 0, 0.5);
+      background: rgba(8, 20, 42, 0.94);
+      border-color: rgba(56, 189, 248, 0.75);
     }
-    @keyframes hintPulse {
-      0%, 100% { opacity: 0.78; transform: translateY(0); }
-      50% { opacity: 1; transform: translateY(-2px); }
+
+    /* Refined Toggle Switch inside Settings Popover */
+    .ui-switch {
+      width: 30px;
+      height: 16px;
+      border-radius: 9999px;
+      position: relative;
+      transition: background-color 0.2s ease;
+      flex-shrink: 0;
     }
-    .hint-pulse {
-      animation: hintPulse 1.9s ease-in-out infinite;
+    .ui-switch::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #ffffff;
+      transition: transform 0.2s ease;
     }
+    .ui-switch.on { background: #38bdf8; }
+    .ui-switch.on::after { transform: translateX(14px); }
+    .ui-switch.off { background: rgba(255, 255, 255, 0.18); }
 
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .slide-anim { animation: fadeIn 0.2s ease-out forwards; }
+    .slide-anim { animation: fadeIn 0.22s ease forwards; }
   </style>
 </head>
-<body class="h-screen flex flex-col overflow-hidden">
+<body class="h-screen flex flex-col overflow-hidden bg-[#050c18]">
 
-  <!-- TOP HEADER -->
-  <header class="shrink-0 bg-bp-card border-b border-bp-border px-4 py-2 flex items-center justify-between gap-3 z-20">
-    <div class="flex items-center gap-2.5 min-w-0">
-      <div class="w-8 h-8 rounded-lg bg-bp-blue/20 border border-bp-cyan/40 flex items-center justify-center shrink-0">
-        <svg class="w-4 h-4 text-bp-cyan" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6" />
-        </svg>
-      </div>
-      <div class="truncate">
-        <div class="flex items-center gap-2">
-          <span class="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-bp-cyan/15 text-bp-cyan border border-bp-cyan/30">3D BIM</span>
-          <h1 class="text-xs sm:text-sm font-semibold text-bp-text truncate">Wuhan Leishenshan Hospital — Chen et al. (2021)</h1>
-        </div>
-      </div>
+  <!-- TOP HEADER (Minimalist Hairline Bar) -->
+  <header class="shrink-0 bg-[#050c18] border-b border-white/[0.06] px-6 py-3 flex items-center justify-between gap-4 z-20">
+    <div class="flex items-baseline gap-2.5 min-w-0">
+      <h1 class="text-xs sm:text-[13px] font-medium text-slate-100 tracking-wide truncate">Wuhan Leishenshan Hospital</h1>
+      <span class="hidden sm:inline text-[11px] font-mono text-slate-500">Chen et al., 2021</span>
     </div>
 
-    <!-- Quick Slide Dots -->
-    <nav id="slide-dots" class="hidden md:flex items-center gap-1.5" aria-label="Slide navigation"></nav>
+    <!-- Minimal Center Step Dots -->
+    <nav id="slide-dots" class="hidden md:flex items-center gap-2" aria-label="Slide navigation"></nav>
 
-    <!-- Slide Counter -->
-    <div class="font-mono text-xs sm:text-sm font-semibold text-bp-cyan bg-bp-panel px-3 py-1 rounded-lg border border-bp-border shrink-0">
+    <!-- Clean Typographic Counter -->
+    <div class="font-mono text-[11px] tracking-widest text-slate-400 shrink-0">
       <span id="slide-counter">01 / 09</span>
     </div>
   </header>
 
-  <!-- Progress Bar -->
-  <div class="w-full h-1 bg-bp-bg shrink-0">
-    <div id="progress-bar" class="h-full bg-gradient-to-r from-bp-blue to-bp-cyan transition-all duration-300" style="width: 11.11%"></div>
+  <!-- Hairline 1px Progress Indicator -->
+  <div class="w-full h-[1px] bg-white/[0.05] shrink-0">
+    <div id="progress-bar" class="h-full bg-sky-400/90 transition-all duration-300" style="width: 11.11%"></div>
   </div>
 
   <!-- MAIN SPLIT LAYOUT -->
   <main class="flex-1 flex flex-col lg:flex-row min-h-0 overflow-y-auto lg:overflow-hidden">
 
-    <!-- LEFT PANEL (~42%): SLIDE DECK -->
-    <section class="w-full lg:w-[42%] bg-bp-bg bp-grid border-b lg:border-b-0 lg:border-r border-bp-border flex flex-col min-h-0 shrink-0">
-      <div id="slide-content" class="flex-1 overflow-y-auto slide-scroll p-5 sm:p-6 flex flex-col justify-center"></div>
+    <!-- LEFT PANEL (~40%): EDITORIAL MINIMALIST SLIDE DECK -->
+    <section class="w-full lg:w-[40%] bg-[#050c18] bp-grid border-b lg:border-b-0 lg:border-r border-white/[0.06] flex flex-col min-h-0 shrink-0">
+      <div id="slide-content" class="flex-1 overflow-y-auto slide-scroll px-7 py-8 sm:px-10 sm:py-9 flex flex-col justify-start"></div>
 
-      <!-- Bottom Slide Navigation -->
-      <footer class="shrink-0 bg-bp-card/95 border-t border-bp-border px-4 py-2.5 flex items-center justify-between gap-2">
-        <button id="btn-prev" class="px-3.5 py-1.5 rounded-lg bg-bp-panel hover:bg-bp-border disabled:opacity-40 disabled:cursor-not-allowed border border-bp-border text-xs sm:text-sm font-medium text-bp-text flex items-center gap-1.5 transition cursor-pointer">
-          <span>←</span><span>ก่อนหน้า</span>
+      <!-- Minimal Bottom Navigation -->
+      <footer class="shrink-0 bg-[#050c18] border-t border-white/[0.06] px-7 sm:px-10 py-3.5 flex items-center justify-between gap-3">
+        <button id="btn-prev" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/[0.05] disabled:opacity-25 disabled:cursor-not-allowed text-xs font-medium flex items-center gap-1.5 transition cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          <span>ก่อนหน้า</span>
         </button>
 
-        <span class="hidden sm:inline text-[11px] text-bp-muted font-mono">ใช้ปุ่ม ← / → เปลี่ยนสไลด์</span>
+        <span class="hidden sm:inline text-[10px] text-slate-600 font-mono tracking-wide">← → สไลด์ · H ซ่อน UI</span>
 
-        <button id="btn-next" class="px-3.5 py-1.5 rounded-lg bg-bp-blue hover:bg-bp-cyan hover:text-bp-bg disabled:opacity-40 disabled:cursor-not-allowed text-xs sm:text-sm font-semibold text-white flex items-center gap-1.5 transition cursor-pointer">
-          <span>ถัดไป</span><span>→</span>
+        <button id="btn-next" class="px-4 py-1.5 rounded-lg bg-sky-500/90 hover:bg-sky-400 disabled:opacity-25 disabled:cursor-not-allowed text-xs font-semibold text-slate-950 flex items-center gap-1.5 transition cursor-pointer">
+          <span>ถัดไป</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
         </button>
       </footer>
     </section>
 
-    <!-- RIGHT PANEL (~58%): HIGH-FPS 3D VIEWPORT -->
-    <section id="viewport-wrap" class="w-full lg:w-[58%]">
+    <!-- RIGHT PANEL (~60%): CLEAN 3D VIEWPORT WITH FEATHERWEIGHT HUD -->
+    <section id="viewport-wrap" class="w-full lg:w-[60%]">
       <div id="canvas-container"></div>
-      <svg id="leader-svg" class="absolute inset-0 w-full h-full pointer-events-none z-[5]"></svg>
-      <div id="labels-layer" class="absolute inset-0 pointer-events-none overflow-hidden z-[6]"></div>
-      <div id="layer-labels-layer" class="absolute inset-0 pointer-events-none overflow-hidden z-[7]"></div>
+      <svg id="leader-svg" class="absolute inset-0 w-full h-full pointer-events-none z-[5] transition-opacity duration-200"></svg>
+      <div id="labels-layer" class="absolute inset-0 pointer-events-none overflow-hidden z-[6] transition-opacity duration-200"></div>
+      <div id="layer-labels-layer" class="absolute inset-0 pointer-events-none overflow-hidden z-[7] transition-opacity duration-200"></div>
 
       <!-- WebGL Error Fallback -->
-      <div id="webgl-error" class="hidden absolute inset-0 bg-bp-bg/95 flex items-center justify-center p-6 z-30 text-center">
-        <div class="max-w-md bg-bp-card border border-rose-500/50 rounded-xl p-5">
-          <h3 class="text-base font-bold text-rose-400 mb-2">ไม่สามารถเปิดใช้งาน WebGL 3D ได้</h3>
-          <p id="webgl-error-msg" class="text-xs text-bp-muted"></p>
+      <div id="webgl-error" class="hidden absolute inset-0 bg-[#050c18]/95 flex items-center justify-center p-6 z-30 text-center">
+        <div class="max-w-md min-surface border-rose-500/30 rounded-xl p-6">
+          <h3 class="text-sm font-semibold text-rose-400 mb-2">ไม่สามารถเปิดใช้งาน WebGL 3D ได้</h3>
+          <p id="webgl-error-msg" class="text-xs text-slate-400"></p>
         </div>
       </div>
 
-      <!-- Top-Left HUD: Scene Title & Live FPS -->
-      <div class="absolute top-3 left-3 pointer-events-none max-w-[48%] z-10 flex flex-col gap-1.5">
-        <div class="bg-bp-bg/85 border border-bp-border rounded-xl px-3 py-2 shadow-lg">
-          <div class="flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-bp-cyan"></span>
-            <span id="hud-scene-title" class="text-xs font-semibold text-bp-text">3D Masterplan</span>
-          </div>
-          <p class="text-[10px] text-bp-muted mt-0.5 font-mono">ลากซ้ายหมุน • คลิกขวา/Shift แพน • ซูม</p>
+      <!-- Top-Left HUD: Minimal Scene Title Pill -->
+      <div class="hud-chrome absolute top-4 left-4 pointer-events-none max-w-[52%] z-10">
+        <div class="glass-panel rounded-full px-3.5 py-1.5 inline-flex items-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-sky-400 shrink-0"></span>
+          <span id="hud-scene-title" class="text-[11px] font-medium text-slate-100/95 truncate">Masterplan</span>
         </div>
+      </div>
+
+      <!-- Top-Right Action Toolbar (Minimal Frosted Controls) -->
+      <div class="absolute top-4 right-4 flex flex-col items-end gap-2 z-20">
         <div class="flex items-center gap-1.5">
-          <span id="hud-fps" class="font-mono text-[10px] font-bold px-2 py-0.5 rounded-md bg-bp-bg/85 border border-emerald-500/50 text-emerald-400 shadow">60 FPS</span>
-          <span id="hud-calls" class="font-mono text-[10px] px-2 py-0.5 rounded-md bg-bp-bg/85 border border-bp-border text-bp-muted shadow">Draw: --</span>
+          <!-- Display Settings Popover Trigger -->
+          <button id="btn-settings-toggle" onclick="toggleSettingsPanel()" title="ตั้งค่ามุมมองและแสง 3D" class="hud-chrome glass-panel hover:bg-slate-950/80 px-3 py-1.5 rounded-full text-[11px] font-medium text-slate-100 flex items-center gap-1.5 transition cursor-pointer">
+            <svg class="w-3.5 h-3.5 text-sky-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
+            </svg>
+            <span class="hidden sm:inline">มุมมอง</span>
+          </button>
+
+          <!-- Reset Camera Icon Button -->
+          <button id="btn-reset-cam" title="รีเซ็ตมุมกล้องและกลับมาหมุนโชว์อัตโนมัติ" class="hud-chrome glass-panel hover:bg-slate-950/80 p-1.5 rounded-full text-slate-200 hover:text-white transition cursor-pointer">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+            </svg>
+          </button>
+
+          <!-- MASTER 3D UI SHOW / HIDE TOGGLE (Always Visible) -->
+          <button id="btn-toggle-ui" onclick="toggle3DUI()" title="เปิด/ปิด UI ในหน้าต่าง 3D (คีย์ลัด H)" class="glass-panel hover:bg-slate-950/85 px-3 py-1.5 rounded-full text-[11px] font-medium text-slate-100 flex items-center gap-1.5 transition cursor-pointer">
+            <svg id="icon-ui-hide" class="w-3.5 h-3.5 text-sky-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/>
+            </svg>
+            <svg id="icon-ui-show" class="hidden w-3.5 h-3.5 text-sky-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+            </svg>
+            <span id="text-toggle-ui">ซ่อน UI</span>
+          </button>
+        </div>
+
+        <!-- Collapsible Frosted Display Settings Popover -->
+        <div id="settings-popover" class="hidden hud-chrome glass-panel rounded-2xl p-3.5 w-60 space-y-3 text-xs">
+          <div>
+            <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-1.5">บรรยากาศแสง</div>
+            <div class="grid grid-cols-3 gap-1 bg-black/25 p-1 rounded-xl">
+              <button data-light="day" onclick="setLightingMode('day')" class="light-btn py-1 rounded-lg text-[11px] font-medium transition cursor-pointer">กลางวัน</button>
+              <button data-light="sunset" onclick="setLightingMode('sunset')" class="light-btn py-1 rounded-lg text-[11px] font-medium transition cursor-pointer">เย็น</button>
+              <button data-light="night" onclick="setLightingMode('night')" class="light-btn py-1 rounded-lg text-[11px] font-medium transition cursor-pointer">กลางคืน</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400 mb-1.5">โหมดการแสดงผล</div>
+            <div class="grid grid-cols-3 gap-1 bg-black/25 p-1 rounded-xl">
+              <button data-view="pbr" onclick="setViewMode('pbr')" class="view-btn py-1 rounded-lg text-[11px] font-medium transition cursor-pointer">สมจริง</button>
+              <button data-view="xray" onclick="setViewMode('xray')" class="view-btn py-1 rounded-lg text-[11px] font-medium transition cursor-pointer">X-Ray</button>
+              <button data-view="bim" onclick="setViewMode('bim')" class="view-btn py-1 rounded-lg text-[11px] font-medium transition cursor-pointer">BIM</button>
+            </div>
+          </div>
+
+          <div class="space-y-2 pt-2 border-t border-white/[0.08]">
+            <button id="btn-pins-toggle" class="w-full flex items-center justify-between text-slate-200 hover:text-white cursor-pointer py-0.5 text-[11px]">
+              <span>ป้ายกำกับ 3D</span>
+              <span id="sw-pins" class="ui-switch on"></span>
+            </button>
+            <button id="btn-layer-labels" class="w-full flex items-center justify-between text-slate-200 hover:text-white cursor-pointer py-0.5 text-[11px]">
+              <span>ป้ายอธิบายแยกชั้น</span>
+              <span id="sw-layers" class="ui-switch on"></span>
+            </button>
+            <button id="btn-shadow" class="w-full flex items-center justify-between text-slate-200 hover:text-white cursor-pointer py-0.5 text-[11px]">
+              <span>เงา 3 มิติ</span>
+              <span id="sw-shadow" class="ui-switch on"></span>
+            </button>
+          </div>
+
+          <div class="pt-2 border-t border-white/[0.08] flex items-center justify-between text-[10px] font-mono text-slate-400">
+            <div class="flex items-center gap-2">
+              <span id="hud-fps" class="text-emerald-400 font-semibold">60 FPS</span>
+              <span class="text-slate-600">·</span>
+              <span id="hud-calls">Draw: --</span>
+            </div>
+            <span class="text-slate-500">ลากหมุน / ซูม</span>
+          </div>
         </div>
       </div>
 
-      <!-- Top-Right HUD: Floating Controls -->
-      <div class="absolute top-3 right-3 flex flex-col items-end gap-1.5 z-10">
-        <!-- Lighting Mode -->
-        <div class="bg-bp-bg/85 border border-bp-border rounded-xl p-1 flex items-center gap-1 shadow-lg">
-          <button data-light="day" onclick="setLightingMode('day')" class="light-btn px-2.5 py-1 rounded-lg text-[11px] font-medium transition cursor-pointer">กลางวัน</button>
-          <button data-light="sunset" onclick="setLightingMode('sunset')" class="light-btn px-2.5 py-1 rounded-lg text-[11px] font-medium transition cursor-pointer">เย็น</button>
-          <button data-light="night" onclick="setLightingMode('night')" class="light-btn px-2.5 py-1 rounded-lg text-[11px] font-medium transition cursor-pointer">กลางคืน</button>
-        </div>
-
-        <!-- View Mode -->
-        <div class="bg-bp-bg/85 border border-bp-border rounded-xl p-1 flex items-center gap-1 shadow-lg">
-          <button data-view="pbr" onclick="setViewMode('pbr')" class="view-btn px-2.5 py-1 rounded-lg text-[11px] font-medium transition cursor-pointer">สมจริง</button>
-          <button data-view="xray" onclick="setViewMode('xray')" class="view-btn px-2.5 py-1 rounded-lg text-[11px] font-medium transition cursor-pointer">X-Ray</button>
-          <button data-view="bim" onclick="setViewMode('bim')" class="view-btn px-2.5 py-1 rounded-lg text-[11px] font-medium transition cursor-pointer">BIM Blueprint</button>
-        </div>
-
-        <!-- Shadow Toggle (Ultra-Smooth Mode) & Camera Controls -->
-        <div class="flex flex-wrap justify-end items-center gap-1.5">
-          <button id="btn-layer-labels" class="px-2.5 py-1 rounded-lg bg-bp-bg/85 hover:bg-bp-panel border border-bp-cyan/50 text-[11px] text-bp-cyan transition cursor-pointer shadow">
-            ป้ายชั้น: เปิด
+      <!-- Bottom-Left HUD: Collapsed-by-Default Minimal Legend -->
+      <div class="hud-chrome hud-chrome-bottom absolute bottom-4 left-4 max-w-[240px] z-10">
+        <div class="glass-panel rounded-2xl overflow-hidden">
+          <button onclick="toggleLegend()" class="w-full px-3.5 py-2 flex items-center justify-between gap-3 text-[11px] font-medium text-slate-200 hover:text-white cursor-pointer">
+            <span>สีโมเดล</span>
+            <svg id="legend-chevron" class="w-3.5 h-3.5 text-slate-400 transition-transform duration-200" style="transform: rotate(180deg)" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+            </svg>
           </button>
-          <button id="btn-shadow" class="px-2.5 py-1 rounded-lg bg-bp-bg/85 hover:bg-bp-panel border border-bp-cyan/50 text-[11px] text-bp-cyan transition cursor-pointer shadow">
-            เงา: เปิด
-          </button>
-          <button id="btn-reset-cam" class="px-2.5 py-1 rounded-lg bg-bp-bg/85 hover:bg-bp-panel border border-bp-border text-[11px] text-bp-text transition cursor-pointer shadow">
-            รีเซ็ตกล้อง
-          </button>
+          <div id="hud-legend" class="hidden px-3.5 pb-2.5 pt-1 text-[11px] space-y-1 border-t border-white/[0.07]"></div>
         </div>
       </div>
 
-      <!-- Bottom-Left HUD: Legend -->
-      <div id="hud-legend" class="absolute bottom-4 left-4 bg-bp-bg/85 border border-bp-border rounded-xl px-3 py-2 text-[11px] shadow-lg max-w-[240px] z-10"></div>
-
-      <!-- Bottom-Right HUD: Contextual Slider / Timeline -->
-      <div id="hud-contextual" class="absolute bottom-4 right-4 flex flex-col items-end gap-2 max-w-[290px] z-10"></div>
+      <!-- Bottom-Right HUD: Sleek Contextual Studio Dock -->
+      <div id="hud-contextual" class="hud-chrome hud-chrome-bottom absolute bottom-4 right-4 flex flex-col items-end gap-2 max-w-[290px] z-10"></div>
     </section>
   </main>
 
   <script>
     // =========================================================================
-    // 1. SLIDE CONTENT (9 CONCISE THAI ENGINEERING SLIDES)
+    // 1. SLIDE CONTENT (9 ULTRA-CLEAN MINIMALIST EDITORIAL SLIDES)
     // =========================================================================
     const SLIDES = [
       {
@@ -294,7 +394,7 @@
         group: 'site',
         cam: { pos: [44, 24, 40], target: [0, 1.5, 0] },
         defaultLight: 'day',
-        hudTitle: '3D Masterplan: โรงพยาบาลเหลยเสินซาน อู่ฮั่น',
+        hudTitle: 'Masterplan · โรงพยาบาลเหลยเสินซาน อู่ฮั่น',
         legend: [
           { color: '#e2e8f0', label: 'หอผู้ป่วยก้างปลา 30 หอ (15 เหนือ/15 ใต้)' },
           { color: '#38bdf8', label: 'อาคารเทคนิคการแพทย์ & ICU (สูง 4.3 ม.)' },
@@ -307,28 +407,34 @@
           { text: 'ที่พักบุคลากร 2 ชั้น', color: '#2dd4bf', pos: [-5, 3.6, 13.5] },
         ],
         render: () => `
-          <div class="space-y-4 slide-anim">
-            <div>
-              <span class="inline-block font-mono text-[11px] text-bp-cyan bg-bp-cyan/10 border border-bp-cyan/30 px-2.5 py-0.5 rounded-full mb-2">01 / หน้าปก &amp; ภาพรวมโครงการ</span>
-              <h2 class="text-xl sm:text-2xl font-bold text-bp-text leading-snug">อาคารคอมโพสิตแบบโมดูลาร์ในโครงการวิศวกรรมฉุกเฉินเร่งด่วน</h2>
-              <p class="text-xs text-bp-muted mt-1">กรณีศึกษาโรงพยาบาลเหลยเสินซาน อู่ฮั่น • Chen et al. (2021), <em>Automation in Construction 124</em></p>
+          <div class="space-y-8 slide-anim">
+            <div class="space-y-3">
+              <div class="text-[11px] font-mono tracking-widest uppercase text-sky-400/90">01 / Overview</div>
+              <h2 class="text-2xl sm:text-[28px] font-semibold text-white leading-[1.32] tracking-tight">
+                อาคารคอมโพสิตแบบโมดูลาร์ในโครงการวิศวกรรมฉุกเฉินเร่งด่วน
+              </h2>
+              <p class="text-xs sm:text-[13px] text-slate-400 leading-relaxed">
+                กรณีศึกษาการออกแบบและก่อสร้างโรงพยาบาลเหลยเสินซาน อู่ฮั่น<br/>
+                <span class="font-mono text-[11px] text-slate-500">Chen et al. (2021) · Automation in Construction 124</span>
+              </p>
             </div>
-            <div class="grid grid-cols-2 gap-2.5">
-              <div class="bg-bp-card border border-bp-border rounded-xl p-3">
-                <div class="font-mono text-2xl font-bold text-bp-cyan">12 วัน</div>
-                <div class="text-[11px] text-bp-muted">ย่อเวลาจาก <span class="text-rose-300 font-semibold">3–5 ปี</span> (26 ม.ค.–6 ก.พ. 2020)</div>
+
+            <div class="grid grid-cols-2 border-t border-white/[0.08]">
+              <div class="py-5 pr-4 border-b border-r border-white/[0.08]">
+                <div class="font-mono text-3xl font-semibold text-white tracking-tight">12 <span class="text-sm font-sans font-normal text-sky-400">วัน</span></div>
+                <div class="text-[11px] text-slate-400 mt-1.5">ย่อจาก <span class="text-rose-300">3–5 ปี</span> (26 ม.ค.–6 ก.พ. 2020)</div>
               </div>
-              <div class="bg-bp-card border border-bp-border rounded-xl p-3">
-                <div class="font-mono text-2xl font-bold text-bp-cyan">1,600 เตียง</div>
-                <div class="text-[11px] text-bp-muted">รองรับบุคลากร <span class="text-bp-text">2,300 คน</span></div>
+              <div class="py-5 pl-5 border-b border-white/[0.08]">
+                <div class="font-mono text-3xl font-semibold text-white tracking-tight">1,600 <span class="text-sm font-sans font-normal text-sky-400">เตียง</span></div>
+                <div class="text-[11px] text-slate-400 mt-1.5">รองรับบุคลากร <span class="text-slate-200">2,300 คน</span></div>
               </div>
-              <div class="bg-bp-card border border-bp-border rounded-xl p-3">
-                <div class="font-mono text-2xl font-bold text-bp-cyan">79,900 ม.²</div>
-                <div class="text-[11px] text-bp-muted">พื้นที่อาคารรวม (21.87 เฮกตาร์)</div>
+              <div class="py-5 pr-4 border-r border-white/[0.08]">
+                <div class="font-mono text-2xl font-semibold text-white tracking-tight">79,900 <span class="text-xs font-sans font-normal text-sky-400">ม.²</span></div>
+                <div class="text-[11px] text-slate-400 mt-1.5">พื้นที่อาคารรวม (21.87 เฮกตาร์)</div>
               </div>
-              <div class="bg-bp-card border border-bp-border rounded-xl p-3">
-                <div class="font-mono text-2xl font-bold text-bp-cyan">Modular+BIM</div>
-                <div class="text-[11px] text-bp-muted">ผสานโดรน UAV และระบบโครงสร้างเหล็ก</div>
+              <div class="py-5 pl-5">
+                <div class="font-mono text-base font-semibold text-sky-300 tracking-tight mt-1">Modular + BIM</div>
+                <div class="text-[11px] text-slate-400 mt-2">ผสานโดรน UAV และโครงสร้างเหล็กสำเร็จรูป</div>
               </div>
             </div>
           </div>
@@ -339,7 +445,7 @@
         group: 'site',
         cam: { pos: [0, 52, 36], target: [0, 0.5, 0] },
         defaultLight: 'day',
-        hudTitle: '3D Strategy: การก่อสร้างคู่ขนาน (Parallel)',
+        hudTitle: 'Strategy · การก่อสร้างแบบคู่ขนาน (Parallel)',
         legend: [
           { color: '#e2e8f0', label: 'ผลิตโมดูลในโรงงาน (Off-site)' },
           { color: '#eab308', label: 'ทำฐานราก & ยกติดตั้งหน้างานพร้อมกัน' },
@@ -349,27 +455,43 @@
           { text: 'ส่งชิ้นส่วนจากโรงงานตรงเวลา', color: '#38bdf8', pos: [10, 2.2, 20] },
         ],
         render: () => `
-          <div class="space-y-3.5 slide-anim">
-            <div>
-              <span class="inline-block font-mono text-[11px] text-bp-cyan bg-bp-cyan/10 border border-bp-cyan/30 px-2.5 py-0.5 rounded-full mb-1.5">02 / ปัญหา &amp; กลยุทธ์ (Serial vs Parallel)</span>
-              <h2 class="text-xl font-bold text-bp-text">เปลี่ยนงานเรียงลำดับ เป็นงานคู่ขนานนอกสถานที่</h2>
+          <div class="space-y-7 slide-anim">
+            <div class="space-y-2">
+              <div class="text-[11px] font-mono tracking-widest uppercase text-sky-400/90">02 / Construction Strategy</div>
+              <h2 class="text-xl sm:text-2xl font-semibold text-white leading-snug tracking-tight">เปลี่ยนงานเรียงลำดับ เป็นงานคู่ขนานนอกสถานที่</h2>
             </div>
-            <div class="grid grid-cols-1 gap-2.5 text-xs sm:text-sm">
-              <div class="bg-bp-card border-l-4 border-rose-500 border-y border-r border-bp-border rounded-r-xl p-3">
-                <strong class="text-rose-300">ก่อสร้างคอนกรีตเดิม (Serial Process):</strong>
-                <p class="text-bp-muted mt-1">ทำทีละชั้นตามลำดับ ต้องปิดหลังคาก่อนเดินท่อและตกแต่ง พึ่งพาสภาพอากาศ ใช้เวลา <span class="font-mono text-bp-text">3–5 ปี</span></p>
+
+            <div class="divide-y divide-white/[0.08] border-y border-white/[0.08] text-xs sm:text-[13px]">
+              <div class="py-4 space-y-1.5">
+                <div class="flex items-baseline justify-between gap-2">
+                  <span class="font-medium text-slate-200">งานก่อสร้างคอนกรีตเดิม <span class="text-slate-500 font-mono text-[11px]">Serial</span></span>
+                  <span class="font-mono text-xs text-rose-300">3–5 ปี</span>
+                </div>
+                <p class="text-slate-400 leading-relaxed">ทำทีละชั้นตามลำดับ ต้องปิดหลังคาก่อนจึงเดินท่อและตกแต่งได้ พึ่งพาสภาพอากาศและขาดความยืดหยุ่น</p>
               </div>
-              <div class="bg-bp-card border-l-4 border-bp-cyan border-y border-r border-bp-border rounded-r-xl p-3">
-                <strong class="text-bp-cyan">โมดูลาร์สำเร็จรูป (Parallel Process):</strong>
-                <p class="text-bp-muted mt-1">ใช้ "ห้อง" เป็นหน่วยอิสระ หน้างานทำฐานรากควบคู่กับโรงงานผลิตโมดูลและเดินท่อย่อย ลดเวลาลงมหาศาล</p>
+
+              <div class="py-4 space-y-1.5">
+                <div class="flex items-baseline justify-between gap-2">
+                  <span class="font-medium text-sky-300">โมดูลาร์สำเร็จรูป <span class="text-sky-400/60 font-mono text-[11px]">Parallel</span></span>
+                  <span class="font-mono text-xs text-sky-300 font-semibold">12 วัน</span>
+                </div>
+                <p class="text-slate-300 leading-relaxed">ใช้ "ห้อง" เป็นหน่วยอิสระ หน้างานทำฐานรากควบคู่กับโรงงานผลิตโมดูลและเดินท่อย่อยสำเร็จรูปพร้อมกัน</p>
               </div>
             </div>
-            <div class="grid grid-cols-5 gap-1.5 text-center text-xs">
-              <div class="bg-bp-panel border border-bp-border rounded-lg py-2 font-semibold">เบา</div>
-              <div class="bg-bp-panel border border-bp-border rounded-lg py-2 font-semibold">ดี</div>
-              <div class="bg-bp-panel border border-bp-cyan rounded-lg py-2 font-semibold text-bp-cyan">เร็ว</div>
-              <div class="bg-bp-panel border border-bp-border rounded-lg py-2 font-semibold">ประหยัดพลังงาน</div>
-              <div class="bg-bp-panel border border-bp-border rounded-lg py-2 font-semibold">รักษ์โลก</div>
+
+            <div class="space-y-2.5">
+              <div class="text-[10px] font-mono uppercase tracking-widest text-slate-500">5 คุณสมบัติหลักของอาคารสำเร็จรูป</div>
+              <div class="flex flex-wrap gap-x-5 gap-y-1.5 text-xs text-slate-300">
+                <span>เบา</span>
+                <span class="text-slate-600">·</span>
+                <span>ดี</span>
+                <span class="text-slate-600">·</span>
+                <span class="text-sky-300 font-semibold">เร็ว</span>
+                <span class="text-slate-600">·</span>
+                <span>ประหยัดพลังงาน</span>
+                <span class="text-slate-600">·</span>
+                <span>เป็นมิตรต่อสิ่งแวดล้อม</span>
+              </div>
             </div>
           </div>
         `
@@ -379,7 +501,7 @@
         group: 'site',
         cam: { pos: [-38, 28, 36], target: [0, 1, 0] },
         defaultLight: 'day',
-        hudTitle: '3D Site Scale: หมู่บ้านนักกีฬาทหารโลก (MWGs)',
+        hudTitle: 'Site Scale · หมู่บ้านนักกีฬาทหารโลก (MWGs)',
         legend: [
           { color: '#aeb9c7', label: 'พื้นคอนกรีตเดิมหนา 300 มม.' },
           { color: '#e2e8f0', label: 'โซนแยกกักตัว 51,000 ตร.ม.' },
@@ -391,22 +513,37 @@
           { text: 'พื้นคอนกรีตเดิม 300 มม.', color: '#cbd5e1', pos: [14, 0.8, 12] },
         ],
         render: () => `
-          <div class="space-y-3.5 slide-anim">
-            <div>
-              <span class="inline-block font-mono text-[11px] text-bp-cyan bg-bp-cyan/10 border border-bp-cyan/30 px-2.5 py-0.5 rounded-full mb-1.5">03 / ขนาดโครงการ &amp; ทำเลที่ตั้ง</span>
-              <h2 class="text-xl font-bold text-bp-text">หมู่บ้านนักกีฬาทหารโลก 2019 (เขตเจียงเซี่ย)</h2>
+          <div class="space-y-7 slide-anim">
+            <div class="space-y-2">
+              <div class="text-[11px] font-mono tracking-widest uppercase text-sky-400/90">03 / Site &amp; Project Scale</div>
+              <h2 class="text-xl sm:text-2xl font-semibold text-white leading-snug tracking-tight">หมู่บ้านนักกีฬาทหารโลก 2019 (เขตเจียงเซี่ย)</h2>
             </div>
-            <ul class="space-y-2 text-xs sm:text-sm">
-              <li class="bg-bp-card border border-bp-border rounded-xl p-2.5">
-                <strong class="text-bp-cyan">ความพร้อมพื้นที่เดิม:</strong> <span class="text-bp-muted">มีพื้นคอนกรีตแข็งเดิมหนา <span class="font-mono text-bp-text">300 มม.</span> ลดงานปรับระดับดิน ห่างใจกลางเมือง เหมาะแก่การควบคุมโรค</span>
-              </li>
-              <li class="bg-bp-card border border-bp-border rounded-xl p-2.5">
-                <strong class="text-bp-cyan">ขนาดพื้นที่:</strong> <span class="text-bp-muted">ที่ดิน <span class="font-mono text-bp-text">21.87 เฮกตาร์</span> • อาคารรวม <span class="font-mono text-bp-text">79,900 ม.²</span> (โซนแยกกักตัว <span class="font-mono text-bp-text">51,000 ม.²</span> / ที่พักบุคลากร <span class="font-mono text-bp-text">9,000 ม.²</span>)</span>
-              </li>
-              <li class="bg-bp-card border border-bp-border rounded-xl p-2.5">
-                <strong class="text-bp-cyan">ความจุ &amp; กำลังคนช่วงพีค:</strong> <span class="text-bp-muted"><span class="font-mono text-bp-text">1,600 เตียง</span> • บุคลากร <span class="font-mono text-bp-text">2,300 คน</span> • แรงงาน <span class="font-mono text-bp-text">&gt;10,000 คน</span> • เครื่องจักร <span class="font-mono text-bp-text">&gt;1,500 ชุด</span></span>
-              </li>
-            </ul>
+
+            <div class="divide-y divide-white/[0.08] border-y border-white/[0.08] text-xs sm:text-[13px]">
+              <div class="py-4 space-y-1">
+                <div class="text-[11px] font-mono uppercase tracking-wider text-sky-400">ความพร้อมพื้นที่เดิม</div>
+                <p class="text-slate-300 leading-relaxed">มีพื้นคอนกรีตแข็งเดิมหนา <span class="font-mono text-white">300 มม.</span> ลดงานปรับระดับดินและเทฐาน ห่างใจกลางเมือง เหมาะแก่การควบคุมโรคแบบปิด</p>
+              </div>
+              <div class="py-4 space-y-1">
+                <div class="text-[11px] font-mono uppercase tracking-wider text-sky-400">สัดส่วนพื้นที่ใช้สอย</div>
+                <p class="text-slate-300 leading-relaxed">ที่ดิน <span class="font-mono text-white">21.87 เฮกตาร์</span> · อาคารรวม <span class="font-mono text-white">79,900 ม.²</span> แบ่งเป็นโซนแยกกักตัว <span class="font-mono text-sky-300">51,000 ม.²</span> และที่พักบุคลากร <span class="font-mono text-teal-300">9,000 ม.²</span></p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-4 pt-1">
+              <div>
+                <div class="font-mono text-xl font-semibold text-white">1,600</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">เตียงผู้ป่วย</div>
+              </div>
+              <div>
+                <div class="font-mono text-xl font-semibold text-white">&gt;10,000</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">แรงงานช่วงพีค</div>
+              </div>
+              <div>
+                <div class="font-mono text-xl font-semibold text-white">&gt;1,500</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">ชุดเครื่องจักร</div>
+              </div>
+            </div>
           </div>
         `
       },
@@ -415,7 +552,7 @@
         group: 'site',
         cam: { pos: [0, 38, 28], target: [-4, 1, 0] },
         defaultLight: 'day',
-        hudTitle: '3D Infection Control: สามโซน สองช่องทาง + HDPE',
+        hudTitle: 'Infection Control · สามโซน สองช่องทาง + HDPE',
         legend: [
           { color: '#22c55e', label: 'โซนสะอาด (ช่องทางบุคลากรแกนกลาง)' },
           { color: '#f59e0b', label: 'โซนกึ่งปนเปื้อน (ห้องฆ่าเชื้อ / Buffer)' },
@@ -427,36 +564,41 @@
           { text: 'โซนปนเปื้อน (ผู้ป่วยด้านนอก)', color: '#ef4444', pos: [-4, 2.2, 8.8] },
         ],
         render: () => `
-          <div class="space-y-3.5 slide-anim">
-            <div>
-              <span class="inline-block font-mono text-[11px] text-bp-cyan bg-bp-cyan/10 border border-bp-cyan/30 px-2.5 py-0.5 rounded-full mb-1.5">04 / ผังสถาปัตยกรรมและการควบคุมเชื้อ</span>
-              <h2 class="text-xl font-bold text-bp-text">ระบบ "สามโซน สองช่องทาง" &amp; ผังก้างปลา</h2>
+          <div class="space-y-6 slide-anim">
+            <div class="space-y-2">
+              <div class="text-[11px] font-mono tracking-widest uppercase text-sky-400/90">04 / Infection Control</div>
+              <h2 class="text-xl sm:text-2xl font-semibold text-white leading-snug tracking-tight">ระบบ "สามโซน สองช่องทาง" &amp; ผังก้างปลา</h2>
             </div>
-            <div class="grid grid-cols-3 gap-2 text-center text-xs">
-              <div class="bg-emerald-500/15 border border-emerald-400/60 rounded-xl p-2">
-                <div class="font-bold text-emerald-300">โซนสะอาด</div>
-                <div class="text-[10px] text-bp-muted">แกนกลางแพทย์</div>
+
+            <div class="grid grid-cols-3 gap-3 py-3 border-y border-white/[0.08] text-xs">
+              <div class="space-y-0.5">
+                <div class="flex items-center gap-1.5 font-medium text-emerald-300"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>โซนสะอาด</div>
+                <div class="text-[11px] text-slate-400 pl-3">แกนกลางแพทย์</div>
               </div>
-              <div class="bg-amber-500/15 border border-amber-400/60 rounded-xl p-2">
-                <div class="font-bold text-amber-300">กึ่งปนเปื้อน</div>
-                <div class="text-[10px] text-bp-muted">ห้องฆ่าเชื้อ/Buffer</div>
+              <div class="space-y-0.5">
+                <div class="flex items-center gap-1.5 font-medium text-amber-300"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>กึ่งปนเปื้อน</div>
+                <div class="text-[11px] text-slate-400 pl-3">Buffer / ฆ่าเชื้อ</div>
               </div>
-              <div class="bg-rose-500/15 border border-rose-400/60 rounded-xl p-2">
-                <div class="font-bold text-rose-300">โซนปนเปื้อน</div>
-                <div class="text-[10px] text-bp-muted">หอผู้ป่วยความดันลบ</div>
+              <div class="space-y-0.5">
+                <div class="flex items-center gap-1.5 font-medium text-rose-300"><span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span>โซนปนเปื้อน</div>
+                <div class="text-[11px] text-slate-400 pl-3">หอความดันลบ</div>
               </div>
             </div>
-            <ul class="space-y-2 text-xs sm:text-sm">
-              <li class="bg-bp-card border border-bp-border rounded-xl p-2.5">
-                <strong class="text-bp-cyan">ผังก้างปลา (Fishbone):</strong> <span class="text-bp-muted">หอผู้ป่วยความดันลบ <span class="font-mono text-bp-text">30 หอ</span> (เหนือ 15 / ใต้ 15 ห่างกัน <span class="font-mono text-bp-text">12 ม.</span>) + <span class="font-mono text-bp-text">2 ICU</span></span>
-              </li>
-              <li class="bg-bp-card border border-bp-border rounded-xl p-2.5">
-                <strong class="text-bp-cyan">2 ช่องทางแยกขาด:</strong> <span class="text-bp-muted">ผู้ป่วยเข้า-ออกด้านนอก บุคลากรเข้าจากแกนกลางผ่านห้องฆ่าเชื้อและเปลี่ยนชุด</span>
-              </li>
-              <li class="bg-bp-card border border-bp-border rounded-xl p-2.5">
-                <strong class="text-bp-cyan">ป้องกันสิ่งแวดล้อม:</strong> <span class="text-bp-muted">ปูแผ่นกันซึม <span class="font-mono text-bp-text">HDPE</span> มาตรฐานหลุมฝังกลบทั่วโครงการ ฆ่าเชื้อน้ำเสีย น้ำฝน และลมแอร์ก่อนปล่อย</span>
-              </li>
-            </ul>
+
+            <div class="space-y-4 text-xs sm:text-[13px] text-slate-300 leading-relaxed">
+              <div>
+                <div class="text-white font-medium mb-0.5">ผังก้างปลา (Fishbone Layout)</div>
+                <p class="text-slate-400">หอผู้ป่วยความดันลบ <span class="font-mono text-slate-200">30 หอ</span> (เหนือ 15 / ใต้ 15 เว้นระยะ <span class="font-mono text-slate-200">12 ม.</span>) + <span class="font-mono text-slate-200">2 ICU</span></p>
+              </div>
+              <div>
+                <div class="text-white font-medium mb-0.5">2 ช่องทางแยกขาด</div>
+                <p class="text-slate-400">ผู้ป่วยเข้า-ออกด้านนอก บุคลากรเข้าจากแกนกลางผ่านห้องฆ่าเชื้อและเปลี่ยนชุด</p>
+              </div>
+              <div>
+                <div class="text-white font-medium mb-0.5">ป้องกันสิ่งแวดล้อมระดับหลุมฝังกลบ</div>
+                <p class="text-slate-400">ปูแผ่นกันซึม <span class="font-mono text-slate-200">HDPE</span> ทั่วโครงการ ฆ่าเชื้อน้ำเสีย น้ำฝน และลมแอร์ก่อนปล่อยทิ้ง</p>
+              </div>
+            </div>
           </div>
         `
       },
@@ -465,7 +607,7 @@
         group: 'module',
         cam: { pos: [11, 8.5, 12], target: [0, 1.6, 0] },
         defaultLight: 'day',
-        hudTitle: '3D Nursing Ward Module (Cutaway & Explode)',
+        hudTitle: 'Nursing Module · แยกชิ้นส่วนโครงสร้าง 6 ส่วน',
         legend: [
           { color: '#1d6fe8', label: 'โครงเหล็กขึ้นรูปเย็นเชื่อม' },
           { color: '#22c55e', label: 'Buffer Room ตรงกลาง' },
@@ -478,24 +620,36 @@
           { text: 'ห้องน้ำในตัว', color: '#94a3b8', pos: [0, 1.8, 2.0] },
         ],
         render: () => `
-          <div class="space-y-3 slide-anim">
-            <div>
-              <span class="inline-block font-mono text-[11px] text-bp-cyan bg-bp-cyan/10 border border-bp-cyan/30 px-2.5 py-0.5 rounded-full mb-1">05 / โครงสร้างส่วนบน 3 ระบบ</span>
-              <h2 class="text-xl font-bold text-bp-text">ระบบโครงสร้างเหล็กสำเร็จรูปตามฟังก์ชัน</h2>
-              <p class="text-xs text-bp-muted">เลื่อนแถบ <strong>แยกชิ้นส่วน (Exploded View)</strong> มุมขวาล่างเพื่อดูภายในโมดูลหอผู้ป่วย</p>
+          <div class="space-y-6 slide-anim">
+            <div class="space-y-2">
+              <div class="text-[11px] font-mono tracking-widest uppercase text-sky-400/90">05 / Superstructure Systems</div>
+              <h2 class="text-xl sm:text-2xl font-semibold text-white leading-snug tracking-tight">ระบบโครงสร้างเหล็กสำเร็จรูป 3 แบบ</h2>
+              <p class="text-xs text-slate-400">ใช้แถบ <span class="text-sky-300">แยกชิ้นส่วนโมดูล</span> มุมขวาล่างเพื่อดูชื่อและหน้าที่ครบทั้ง 6 ส่วน</p>
             </div>
-            <div class="space-y-2 text-xs">
-              <div class="bg-bp-card border-l-4 border-bp-cyan border-y border-r border-bp-border rounded-r-xl p-2.5">
-                <div class="flex justify-between gap-2"><strong class="text-bp-text">1. หอผู้ป่วย (Box Modular)</strong><span class="font-mono text-[10px] text-bp-cyan">3×6×2.9 / 2×6×2.9 ม.</span></div>
-                <p class="text-bp-muted mt-1">โครงเหล็กขึ้นรูปเย็นเชื่อม + ผนังแซนด์วิชฉนวนใยแก้ว ฝังท่อย่อยจากโรงงาน ซ้อนได้ ≤3 ชั้น</p>
+
+            <div class="divide-y divide-white/[0.08] border-y border-white/[0.08] text-xs sm:text-[13px]">
+              <div class="py-4 space-y-1">
+                <div class="flex items-baseline justify-between gap-2">
+                  <span class="font-medium text-white">01 · หอผู้ป่วย (Box Modular)</span>
+                  <span class="font-mono text-[11px] text-sky-400 shrink-0">3×6×2.9 / 2×6×2.9 ม.</span>
+                </div>
+                <p class="text-slate-400 leading-relaxed">โครงเหล็กขึ้นรูปเย็นเชื่อม 6 ด้าน + ผนังแซนด์วิชฉนวนใยแก้ว ฝังท่อย่อยจากโรงงาน ซ้อนได้ ≤ 3 ชั้น</p>
               </div>
-              <div class="bg-bp-card border-l-4 border-bp-blue border-y border-r border-bp-border rounded-r-xl p-2.5">
-                <div class="flex justify-between gap-2"><strong class="text-bp-text">2. ICU / เทคนิคการแพทย์ (Steel Frame)</strong><span class="font-mono text-[10px] text-blue-300">สูง 4.3 ม. พาด 18 ม.</span></div>
-                <p class="text-bp-muted mt-1">โครงข้อแข็งเหล็กรองรับช่วงพาดกว้างและกริดเสาไม่สม่ำเสมอ</p>
+
+              <div class="py-4 space-y-1">
+                <div class="flex items-baseline justify-between gap-2">
+                  <span class="font-medium text-white">02 · ICU / เทคนิคการแพทย์</span>
+                  <span class="font-mono text-[11px] text-sky-400 shrink-0">สูง 4.3 ม. · พาด 18 ม.</span>
+                </div>
+                <p class="text-slate-400 leading-relaxed">ระบบโครงข้อแข็งเหล็ก (Steel Frame) รองรับช่วงพาดกว้างและกริดเสาที่ไม่สม่ำเสมอ</p>
               </div>
-              <div class="bg-bp-card border-l-4 border-teal-400 border-y border-r border-bp-border rounded-r-xl p-2.5">
-                <div class="flex justify-between gap-2"><strong class="text-bp-text">3. ที่พักบุคลากร 2 ชั้น (Light Steel)</strong><span class="font-mono text-[10px] text-teal-300">3.64 × 5.46 ม.</span></div>
-                <p class="text-bp-muted mt-1">บ้านโครงเหล็กเบาเสริมเคเบิลไขว้ พื้นโครงถักปูไม้ ติดตั้งและรื้อถอนได้เร็ว</p>
+
+              <div class="py-4 space-y-1">
+                <div class="flex items-baseline justify-between gap-2">
+                  <span class="font-medium text-white">03 · ที่พักบุคลากร 2 ชั้น</span>
+                  <span class="font-mono text-[11px] text-teal-400 shrink-0">3.64 × 5.46 ม.</span>
+                </div>
+                <p class="text-slate-400 leading-relaxed">บ้านโครงเหล็กเบาเสริมเคเบิลไขว้ พื้นโครงถักปูไม้ ติดตั้งและรื้อถอนได้รวดเร็ว</p>
               </div>
             </div>
           </div>
@@ -506,7 +660,7 @@
         group: 'foundation',
         cam: { pos: [12, 7.5, 13], target: [0, 1.8, 0] },
         defaultLight: 'day',
-        hudTitle: '3D Foundation Cutaway: C30 + HDPE + C40 + H-Beam',
+        hudTitle: 'Foundation · หน้าตัดฐานราก 7 ชั้น',
         legend: [
           { color: '#1d6fe8', label: 'คาน H500×200×10×16 รองรับหอผู้ป่วย' },
           { color: '#60a5fa', label: 'ฐานรากแพ C40 (300 มม.) + เหล็ก 2 ชั้น' },
@@ -520,26 +674,43 @@
           { text: 'HDPE (2 ผ้า 1 ฟิล์ม)', color: '#2dd4bf', pos: [0, 2.0, 3.6] },
         ],
         render: () => `
-          <div class="space-y-3 slide-anim">
-            <div>
-              <span class="inline-block font-mono text-[11px] text-bp-cyan bg-bp-cyan/10 border border-bp-cyan/30 px-2.5 py-0.5 rounded-full mb-1">06 / การออกแบบฐานราก</span>
-              <h2 class="text-xl font-bold text-bp-text">หน้าตัดฐานรากและระบบกันซึม 3 ชั้น</h2>
-              <p class="text-xs text-bp-muted">เลื่อนแถบ <strong>แยกชั้นฐานราก</strong> มุมขวาล่างเพื่อดูตะแกรงเหล็กและชั้น HDPE</p>
+          <div class="space-y-6 slide-anim">
+            <div class="space-y-2">
+              <div class="text-[11px] font-mono tracking-widest uppercase text-sky-400/90">06 / Foundation Engineering</div>
+              <h2 class="text-xl sm:text-2xl font-semibold text-white leading-snug tracking-tight">หน้าตัดฐานรากและระบบกันซึม 3 ชั้น</h2>
+              <p class="text-xs text-slate-400">เลื่อนแถบ <span class="text-sky-300">แยกชั้นฐานราก</span> มุมขวาล่างเพื่อดูรายละเอียดครบทั้ง 7 ชั้น</p>
             </div>
-            <ul class="space-y-2 text-xs sm:text-sm">
-              <li class="bg-bp-card border border-bp-border rounded-xl p-2.5">
-                <strong class="text-bp-cyan">พื้นแข็งทั้งผืน:</strong> <span class="text-bp-muted">ใช้ลานจอดรถเดิม พื้นที่สีเขียวตรวจดิน <span class="font-mono text-bp-text">≥60 kPa</span> → เทพื้น <span class="font-mono text-bp-text">C30 หนา 200 มม.</span> เสริมเหล็ก <span class="font-mono text-bp-text">Ø12@200</span></span>
-              </li>
-              <li class="bg-bp-card border border-bp-border rounded-xl p-2.5">
-                <strong class="text-bp-cyan">แผ่นกันซึม HDPE:</strong> <span class="text-bp-muted">ปูระบบ <span class="text-bp-text font-semibold">"2 ผ้า 1 ฟิล์ม"</span> แยกโครงสร้างเหนือดินจากน้ำใต้ดิน 100%</span>
-              </li>
-              <li class="bg-bp-card border border-bp-border rounded-xl p-2.5">
-                <strong class="text-bp-cyan">โซนหอผู้ป่วย (เบา):</strong> <span class="text-bp-muted">วางบนคานเหล็ก <span class="font-mono text-bp-text">H500×200×10×16</span> บนพื้นแข็งได้เลย</span>
-              </li>
-              <li class="bg-bp-card border border-bp-border rounded-xl p-2.5">
-                <strong class="text-bp-cyan">โซนเทคนิคการแพทย์ (แรงเสาสูง):</strong> <span class="text-bp-muted">เทฐานรากแพ <span class="font-mono text-bp-text">C40 หนา 300 มม.</span> เสริมเหล็กสองชั้นสองทิศทาง</span>
-              </li>
-            </ul>
+
+            <div class="divide-y divide-white/[0.08] border-y border-white/[0.08] text-xs sm:text-[13px]">
+              <div class="py-3.5 space-y-1">
+                <div class="flex justify-between items-baseline gap-2">
+                  <span class="font-medium text-white">พื้นแข็งทั้งผืน</span>
+                  <span class="font-mono text-[11px] text-sky-400">C30 · 200 มม.</span>
+                </div>
+                <p class="text-slate-400">ใช้ลานจอดรถเดิม พื้นที่สีเขียวตรวจดิน ≥60 kPa และเทพื้นเสริมเหล็ก Ø12@200</p>
+              </div>
+              <div class="py-3.5 space-y-1">
+                <div class="flex justify-between items-baseline gap-2">
+                  <span class="font-medium text-white">แผ่นกันซึม HDPE</span>
+                  <span class="font-mono text-[11px] text-teal-400">2 ผ้า 1 ฟิล์ม</span>
+                </div>
+                <p class="text-slate-400">แยกโครงสร้างเหนือดินออกจากดินและน้ำใต้ดิน 100%</p>
+              </div>
+              <div class="py-3.5 space-y-1">
+                <div class="flex justify-between items-baseline gap-2">
+                  <span class="font-medium text-white">โซนหอผู้ป่วย (น้ำหนักเบา)</span>
+                  <span class="font-mono text-[11px] text-sky-400">H500×200×10×16</span>
+                </div>
+                <p class="text-slate-400">วางบนคานเหล็กรูปพรรณและค้ำยันบนพื้นแข็งโดยตรง</p>
+              </div>
+              <div class="py-3.5 space-y-1">
+                <div class="flex justify-between items-baseline gap-2">
+                  <span class="font-medium text-white">โซนเทคนิคการแพทย์ (แรงเสาสูง)</span>
+                  <span class="font-mono text-[11px] text-sky-400">C40 · 300 มม.</span>
+                </div>
+                <p class="text-slate-400">เทฐานรากแพซ้อนชั้นเสริมเหล็กสองชั้นสองทิศทาง</p>
+              </div>
+            </div>
           </div>
         `
       },
@@ -548,7 +719,7 @@
         group: 'site',
         cam: { pos: [44, 26, 40], target: [0, 1.2, 0] },
         defaultLight: 'day',
-        hudTitle: '3D 12-Day Construction Timeline (Table 1)',
+        hudTitle: 'Timeline · ลำดับการก่อสร้าง 12 วัน (Table 1)',
         legend: [
           { color: '#eab308', label: 'รถขุด & เครนยกประกอบ (Day 1–10)' },
           { color: '#111827', label: 'ปูแผ่นกันซึม HDPE (Day 3–4)' },
@@ -556,31 +727,32 @@
         ],
         pins: [],
         render: () => `
-          <div class="space-y-2.5 slide-anim">
-            <div>
-              <span class="inline-block font-mono text-[11px] text-bp-cyan bg-bp-cyan/10 border border-bp-cyan/30 px-2.5 py-0.5 rounded-full mb-1">07 / ไทม์ไลน์ก่อสร้าง 12 วัน vs วิธีปกติ</span>
-              <h2 class="text-xl font-bold text-bp-text">ลำดับงานก่อสร้างเร่งด่วน (Table 1)</h2>
-              <p class="text-xs text-bp-muted">คลิกแต่ละวัน หรือกด <strong>▶ เล่น</strong> เพื่อดูลำดับก่อสร้างถึงคืนส่งมอบวันที่ 12</p>
+          <div class="space-y-5 slide-anim">
+            <div class="space-y-2">
+              <div class="text-[11px] font-mono tracking-widest uppercase text-sky-400/90">07 / 12-Day Timeline</div>
+              <h2 class="text-xl sm:text-2xl font-semibold text-white leading-snug tracking-tight">ลำดับงานก่อสร้างเร่งด่วน (Table 1)</h2>
+              <p class="text-xs text-slate-400">คลิกเลือกแต่ละช่วงวัน หรือกด <span class="text-sky-300">▶ เล่น</span> มุมขวาล่าง</p>
             </div>
-            <div class="space-y-1.5 text-xs">
-              <button onclick="setTimelineDay(1)" class="w-full text-left bg-bp-card hover:bg-bp-panel border border-bp-border hover:border-bp-cyan rounded-xl p-2 transition cursor-pointer flex justify-between gap-2">
-                <div><strong class="font-mono text-bp-cyan">26 ม.ค. (Day 1):</strong> ออกแบบ BIM / Tekla เสร็จพร้อมส่งหน้างาน</div>
+
+            <div class="divide-y divide-white/[0.08] border-y border-white/[0.08] text-xs">
+              <button data-tl-range="1-1" onclick="setTimelineDay(1)" class="tl-step-btn w-full text-left py-3 px-2.5 hover:bg-white/[0.03] transition cursor-pointer flex justify-between items-baseline gap-2">
+                <div><span class="font-mono text-sky-400">26 ม.ค. · Day 1</span><div class="text-slate-300 mt-0.5">ออกแบบ BIM / Tekla เสร็จพร้อมส่งหน้างาน</div></div>
               </button>
-              <button onclick="setTimelineDay(2)" class="w-full text-left bg-bp-card hover:bg-bp-panel border border-bp-border hover:border-bp-cyan rounded-xl p-2 transition cursor-pointer flex justify-between gap-2">
-                <div><strong class="font-mono text-bp-cyan">27 ม.ค. (Day 2):</strong> ปรับดิน ขุดร่อง ฝังท่อน้ำและไฟฟ้า</div>
-                <span class="font-mono text-[10px] text-rose-300 shrink-0">ปกติ ~20 วัน</span>
+              <button data-tl-range="2-2" onclick="setTimelineDay(2)" class="tl-step-btn w-full text-left py-3 px-2.5 hover:bg-white/[0.03] transition cursor-pointer flex justify-between items-baseline gap-2">
+                <div><span class="font-mono text-sky-400">27 ม.ค. · Day 2</span><div class="text-slate-300 mt-0.5">ปรับดิน ขุดร่อง ฝังท่อน้ำและระบบไฟฟ้า</div></div>
+                <span class="font-mono text-[10px] text-rose-300/90 shrink-0">ปกติ ~20 วัน</span>
               </button>
-              <button onclick="setTimelineDay(4)" class="w-full text-left bg-bp-card hover:bg-bp-panel border border-bp-border hover:border-bp-cyan rounded-xl p-2 transition cursor-pointer flex justify-between gap-2">
-                <div><strong class="font-mono text-bp-cyan">28 ม.ค. (Day 3–4):</strong> คานเบลีย์ + ปู HDPE 3 ชั้น + ที่พักบุคลากร</div>
-                <span class="font-mono text-[10px] text-rose-300 shrink-0">ปกติ ~15 วัน</span>
+              <button data-tl-range="3-4" onclick="setTimelineDay(4)" class="tl-step-btn w-full text-left py-3 px-2.5 hover:bg-white/[0.03] transition cursor-pointer flex justify-between items-baseline gap-2">
+                <div><span class="font-mono text-sky-400">28 ม.ค. · Day 3–4</span><div class="text-slate-300 mt-0.5">คานเบลีย์ + ปู HDPE 3 ชั้น + ที่พักบุคลากร</div></div>
+                <span class="font-mono text-[10px] text-rose-300/90 shrink-0">ปกติ ~15 วัน</span>
               </button>
-              <button onclick="setTimelineDay(8)" class="w-full text-left bg-bp-card hover:bg-bp-panel border border-bp-border hover:border-bp-cyan rounded-xl p-2 transition cursor-pointer flex justify-between gap-2">
-                <div><strong class="font-mono text-bp-cyan">29 ม.ค.–1 ก.พ. (Day 5–8):</strong> ฐานรากแถบเสร็จ ยกตั้งตู้ 60% (รวม 65%)</div>
-                <span class="font-mono text-[10px] text-rose-300 shrink-0">ปกติ 3–5 ปี</span>
+              <button data-tl-range="5-8" onclick="setTimelineDay(8)" class="tl-step-btn w-full text-left py-3 px-2.5 hover:bg-white/[0.03] transition cursor-pointer flex justify-between items-baseline gap-2">
+                <div><span class="font-mono text-sky-400">29 ม.ค.–1 ก.พ. · Day 5–8</span><div class="text-slate-300 mt-0.5">ฐานรากแถบเสร็จ ยกตั้งตู้ 60% (รวม 65%)</div></div>
+                <span class="font-mono text-[10px] text-rose-300/90 shrink-0">ปกติ 3–5 ปี</span>
               </button>
-              <button onclick="setTimelineDay(12)" class="w-full text-left bg-bp-card hover:bg-bp-panel border border-bp-border hover:border-bp-cyan rounded-xl p-2 transition cursor-pointer flex justify-between gap-2">
-                <div><strong class="font-mono text-bp-cyan">2–6 ก.พ. (Day 9–12):</strong> ติดตั้งครบ เปิดไฟตรวจรับและส่งมอบ</div>
-                <span class="font-mono text-[10px] text-emerald-300 shrink-0">100%</span>
+              <button data-tl-range="9-12" onclick="setTimelineDay(12)" class="tl-step-btn w-full text-left py-3 px-2.5 hover:bg-white/[0.03] transition cursor-pointer flex justify-between items-baseline gap-2">
+                <div><span class="font-mono text-sky-400">2–6 ก.พ. · Day 9–12</span><div class="text-slate-300 mt-0.5">ติดตั้งครบ เปิดไฟตรวจรับและส่งมอบพื้นที่</div></div>
+                <span class="font-mono text-[10px] text-emerald-400 shrink-0">100%</span>
               </button>
             </div>
           </div>
@@ -591,7 +763,7 @@
         group: 'site',
         cam: { pos: [38, 22, 34], target: [0, 3, 0] },
         defaultLight: 'day',
-        hudTitle: '3D Digital Twin: BIM + โดรน UAV สแกนพื้นที่',
+        hudTitle: 'Digital Twin · BIM + โดรน UAV สแกนพื้นที่',
         legend: [
           { color: '#f59e0b', label: 'โดรน UAV บินลาดตระเวนมุมสูง' },
           { color: '#38bdf8', label: 'เส้นสแกนวัดปริมาณงานดินบน Cloud' },
@@ -601,25 +773,29 @@
           { text: 'BIM 3D Coordination', color: '#22d3ee', pos: [17.5, 4.2, -2] },
         ],
         render: () => `
-          <div class="space-y-3.5 slide-anim">
-            <div>
-              <span class="inline-block font-mono text-[11px] text-bp-cyan bg-bp-cyan/10 border border-bp-cyan/30 px-2.5 py-0.5 rounded-full mb-1.5">08 / เทคโนโลยีดิจิทัล (BIM &amp; UAVs)</span>
-              <h2 class="text-xl font-bold text-bp-text">BIM ประสานงานทั้งประเทศ + โดรนบน Cloud</h2>
+          <div class="space-y-6 slide-anim">
+            <div class="space-y-2">
+              <div class="text-[11px] font-mono tracking-widest uppercase text-sky-400/90">08 / Digital Technologies</div>
+              <h2 class="text-xl sm:text-2xl font-semibold text-white leading-snug tracking-tight">BIM ประสานงานทั้งประเทศ + โดรนบน Cloud</h2>
             </div>
-            <div class="bg-bp-card border border-bp-border rounded-xl p-3 space-y-1 text-xs sm:text-sm">
-              <div class="font-mono text-xs font-bold text-bp-cyan">BIM Platform (Tekla + FEM)</div>
-              <ul class="list-disc pl-4 text-bp-muted space-y-1">
-                <li>นักออกแบบหลายร้อยคนทำงานร่วมกันบนแพลตฟอร์มเดียว</li>
-                <li>จำลองผังและระบบท่อล่วงหน้า ลดปัญหาแบบชนกัน (Clash)</li>
-                <li>ถอดแบบสั่งผลิตโรงงานอัตโนมัติ รันเลขยกประกอบเหมือนต่อบล็อกไม้</li>
-              </ul>
-            </div>
-            <div class="bg-bp-card border border-bp-border rounded-xl p-3 space-y-1 text-xs sm:text-sm">
-              <div class="font-mono text-xs font-bold text-amber-300">โดรน UAV + Cloud Computing</div>
-              <ul class="list-disc pl-4 text-bp-muted space-y-1">
-                <li>ถ่ายภาพไทม์แลปส์มุมสูง และวัดปริมาณงานดินอัตโนมัติบนคลาวด์</li>
-                <li>ตรวจสอบความคืบหน้าและจัดการความปลอดภัยแบบเรียลไทม์</li>
-              </ul>
+
+            <div class="divide-y divide-white/[0.08] border-y border-white/[0.08] text-xs sm:text-[13px]">
+              <div class="py-4 space-y-2">
+                <div class="font-mono text-[11px] uppercase tracking-wider text-sky-400">BIM Platform (Tekla + FEM)</div>
+                <ul class="space-y-1.5 text-slate-300 leading-relaxed">
+                  <li>· นักออกแบบหลายร้อยคนทั่วประเทศทำงานร่วมกันบนแพลตฟอร์มเดียว</li>
+                  <li>· จำลองผังและระบบท่อล่วงหน้า ลดปัญหาแบบชนกัน (Clash)</li>
+                  <li>· ถอดแบบสั่งผลิตโรงงานอัตโนมัติ รันเลขยกประกอบเหมือนต่อบล็อกไม้</li>
+                </ul>
+              </div>
+
+              <div class="py-4 space-y-2">
+                <div class="font-mono text-[11px] uppercase tracking-wider text-amber-400">โดรน UAV + Cloud Computing</div>
+                <ul class="space-y-1.5 text-slate-300 leading-relaxed">
+                  <li>· ถ่ายภาพไทม์แลปส์มุมสูง และวัดปริมาณงานดินอัตโนมัติบนคลาวด์</li>
+                  <li>· ตรวจสอบความคืบหน้าและจัดการความปลอดภัยแบบเรียลไทม์</li>
+                </ul>
+              </div>
             </div>
           </div>
         `
@@ -629,7 +805,7 @@
         group: 'site',
         cam: { pos: [40, 19, 36], target: [0, 1.5, 0] },
         defaultLight: 'sunset',
-        hudTitle: '3D Summary: ต้นแบบโรงพยาบาลฉุกเฉินยุคใหม่',
+        hudTitle: 'Summary · ต้นแบบโรงพยาบาลฉุกเฉินยุคใหม่',
         legend: [
           { color: '#38bdf8', label: 'Off-site Modular เร็วขึ้น >50%' },
           { color: '#22c55e', label: 'ต่อยอดจาก รพ.เสี่ยวทังซาน (2003)' },
@@ -639,33 +815,35 @@
           { text: 'มาตรฐานอาคารภัยพิบัติยุคใหม่', color: '#22c55e', pos: [17.5, 4.0, -2] },
         ],
         render: () => `
-          <div class="space-y-3 slide-anim">
-            <div>
-              <span class="inline-block font-mono text-[11px] text-bp-cyan bg-bp-cyan/10 border border-bp-cyan/30 px-2.5 py-0.5 rounded-full mb-1">09 / แนวโน้มอุตสาหกรรม &amp; บทสรุป 5 ข้อ</span>
-              <h2 class="text-xl font-bold text-bp-text">ทิศทางอุตสาหกรรมและบทเรียนสู่อนาคต</h2>
+          <div class="space-y-6 slide-anim">
+            <div class="space-y-2">
+              <div class="text-[11px] font-mono tracking-widest uppercase text-sky-400/90">09 / Trends &amp; Conclusions</div>
+              <h2 class="text-xl sm:text-2xl font-semibold text-white leading-snug tracking-tight">แนวโน้มอุตสาหกรรมและบทสรุป 5 ประการ</h2>
             </div>
-            <div class="grid grid-cols-3 gap-2 text-xs">
-              <div class="bg-bp-card border border-bp-border rounded-xl p-2.5">
-                <div class="font-bold text-bp-cyan">1. Digitalization</div>
-                <div class="text-[11px] text-bp-muted mt-0.5">Big Data, AI, 5G &amp; UAV "Air Brain"</div>
+
+            <div class="grid grid-cols-3 gap-4 py-3.5 border-y border-white/[0.08] text-xs">
+              <div>
+                <div class="font-medium text-sky-300">1. Digital</div>
+                <div class="text-[11px] text-slate-400 mt-1">Big Data, AI, 5G &amp; UAV</div>
               </div>
-              <div class="bg-bp-card border border-bp-border rounded-xl p-2.5">
-                <div class="font-bold text-bp-cyan">2. Tech + Build</div>
-                <div class="text-[11px] text-bp-muted mt-0.5">ผู้รับเหมาผสานบริษัทเทคโนโลยี</div>
+              <div>
+                <div class="font-medium text-sky-300">2. Synergy</div>
+                <div class="text-[11px] text-slate-400 mt-1">ผู้รับเหมาผสานบริษัทเทคโนโลยี</div>
               </div>
-              <div class="bg-bp-card border border-bp-border rounded-xl p-2.5">
-                <div class="font-bold text-bp-cyan">3. Off-site โตเร็ว</div>
-                <div class="text-[11px] text-bp-muted mt-0.5">เร็วขึ้น &gt;50% ลดต้นทุน</div>
+              <div>
+                <div class="font-medium text-sky-300">3. Off-site</div>
+                <div class="text-[11px] text-slate-400 mt-1">เร็วขึ้น &gt;50% ลดต้นทุน</div>
               </div>
             </div>
-            <div class="bg-bp-card border border-bp-border rounded-xl p-3 text-xs">
-              <div class="font-mono text-[11px] text-bp-cyan mb-1.5">บทสรุป 5 ประการ</div>
-              <ol class="list-decimal pl-4 text-bp-muted space-y-1">
-                <li><strong class="text-bp-text">BIM เป็นศูนย์กลาง:</strong> เชื่อมโยงข้อมูลและทีมออกแบบทุกฝ่าย</li>
-                <li><strong class="text-bp-text">แบบ 3 มิติตั้งแต่เริ่มต้น:</strong> วางผังไซต์และระดับดินอย่างแม่นยำ</li>
-                <li><strong class="text-bp-text">มาตรฐานการออกแบบ:</strong> เผื่อระบบท่อและการขนส่งล่วงหน้า</li>
-                <li><strong class="text-bp-text">Off-site Game-changer:</strong> เพิ่มผลิตภาพด้วยการทำงานคู่ขนาน</li>
-                <li><strong class="text-bp-text">ต่อยอดจาก รพ.เสี่ยวทังซาน (2003):</strong> สู่มาตรฐานโรงพยาบาลภัยพิบัติยุคใหม่</li>
+
+            <div class="space-y-2.5 text-xs sm:text-[13px]">
+              <div class="text-[10px] font-mono uppercase tracking-widest text-slate-500">Key Takeaways</div>
+              <ol class="space-y-2 text-slate-400 leading-relaxed">
+                <li><span class="font-mono text-sky-400 mr-2">01</span><span class="text-slate-200 font-medium">BIM เป็นศูนย์กลาง:</span> เชื่อมโยงข้อมูลและทีมออกแบบทุกฝ่าย</li>
+                <li><span class="font-mono text-sky-400 mr-2">02</span><span class="text-slate-200 font-medium">แบบ 3 มิติตั้งแต่เริ่มต้น:</span> วางผังไซต์และระดับดินอย่างแม่นยำ</li>
+                <li><span class="font-mono text-sky-400 mr-2">03</span><span class="text-slate-200 font-medium">มาตรฐานการออกแบบ:</span> เผื่อระบบท่อและการขนส่งล่วงหน้า</li>
+                <li><span class="font-mono text-sky-400 mr-2">04</span><span class="text-slate-200 font-medium">Off-site Game-changer:</span> เพิ่มผลิตภาพด้วยการทำงานคู่ขนาน</li>
+                <li><span class="font-mono text-sky-400 mr-2">05</span><span class="text-slate-200 font-medium">ต่อยอดจากเสี่ยวทังซาน (2003):</span> สู่มาตรฐานโรงพยาบาลภัยพิบัติยุคใหม่</li>
               </ol>
             </div>
           </div>
@@ -686,23 +864,37 @@
         this.goalTarget = this.target.clone();
         this.damping = 0.1;
         this.minDist = 6;
-        this.maxDist = 120;
+        this.maxDist = 80;
         this.minPhi = 0.08;
         this.maxPhi = Math.PI / 2 - 0.04;
+        this.autoRotate = true;
+        this.autoRotateSpeed = 0.2;
+        this.onAutoRotateChange = null;
         this.dragging = false;
         this.mode = 'orbit';
         this.lastX = 0;
         this.lastY = 0;
         this.pinchDist = 0;
         this._bind();
-        this.update();
+        this.update(0);
       }
-      setPreset(pos, target) {
+      setAutoRotate(state) {
+        if (this.autoRotate !== state) {
+          this.autoRotate = state;
+          if (this.onAutoRotateChange) this.onAutoRotateChange(state);
+        }
+      }
+      setPreset(pos, target, resumeAutoRotate = true) {
         this.goalTarget.set(target[0], target[1], target[2]);
         const off = new THREE.Vector3(pos[0], pos[1], pos[2]).sub(this.goalTarget);
-        this.goalSpherical.setFromVector3(off);
-        this.goalSpherical.phi = Math.max(this.minPhi, Math.min(this.maxPhi, this.goalSpherical.phi));
-        this.goalSpherical.radius = Math.max(this.minDist, Math.min(this.maxDist, this.goalSpherical.radius));
+        const nextSph = new THREE.Spherical().setFromVector3(off);
+        // Wrap theta along shortest angular path to avoid multi-turn spinbacks
+        const twoPi = Math.PI * 2;
+        const deltaTheta = ((nextSph.theta - this.spherical.theta) % twoPi + twoPi + Math.PI) % twoPi - Math.PI;
+        this.goalSpherical.radius = Math.max(this.minDist, Math.min(this.maxDist, nextSph.radius));
+        this.goalSpherical.phi = Math.max(this.minPhi, Math.min(this.maxPhi, nextSph.phi));
+        this.goalSpherical.theta = this.spherical.theta + deltaTheta;
+        this.setAutoRotate(resumeAutoRotate);
       }
       _pan(dx, dy) {
         const f = this.spherical.radius * 0.0014;
@@ -717,6 +909,7 @@
         const el = this.domElement;
         el.addEventListener('contextmenu', e => e.preventDefault());
         el.addEventListener('mousedown', e => {
+          this.setAutoRotate(false);
           this.dragging = true;
           this.mode = (e.button === 2 || e.shiftKey) ? 'pan' : 'orbit';
           this.lastX = e.clientX; this.lastY = e.clientY;
@@ -733,10 +926,12 @@
         window.addEventListener('mouseup', () => { this.dragging = false; });
         el.addEventListener('wheel', e => {
           e.preventDefault();
+          this.setAutoRotate(false);
           const s = e.deltaY > 0 ? 1.09 : 0.91;
           this.goalSpherical.radius = Math.max(this.minDist, Math.min(this.maxDist, this.goalSpherical.radius * s));
         }, { passive: false });
         el.addEventListener('touchstart', e => {
+          this.setAutoRotate(false);
           if (e.touches.length === 1) {
             this.dragging = true; this.mode = 'orbit';
             this.lastX = e.touches[0].clientX; this.lastY = e.touches[0].clientY;
@@ -761,7 +956,10 @@
         }, { passive: true });
         el.addEventListener('touchend', () => { this.dragging = false; this.pinchDist = 0; });
       }
-      update() {
+      update(dt = 0.016) {
+        if (this.autoRotate && !this.dragging) {
+          this.goalSpherical.theta += this.autoRotateSpeed * dt;
+        }
         this.spherical.radius += (this.goalSpherical.radius - this.spherical.radius) * this.damping;
         this.spherical.phi += (this.goalSpherical.phi - this.spherical.phi) * this.damping;
         this.spherical.theta += (this.goalSpherical.theta - this.spherical.theta) * this.damping;
@@ -840,37 +1038,93 @@
     let scene, camera, renderer, controller, clock;
     let hemiLight, sunLight, fillLight;
     let siteGroup, moduleGroup, foundationGroup;
-    let zoningOverlay, uavOverlay, cranesGroup;
-    let wardInst, winInst, spineMesh, icuMesh, staffGroup;
-    let tlExcavators, tlTrenches, tlHdpe;
+    let zoningOverlay, uavOverlay, cranesGroup, trucksGroup;
+    let wardInst, winInst, spineMesh, icuMesh, staffGroup, utilitiesGroup;
+    let xrayWardsGroup, xrayWardFrameInst, xrayWardDuctInst, xrayWardBedInst;
+    let tlExcavators, tlTrenches, tlHdpe, hdpeRoller;
 
     const trackedMats = [];
+    const xrayOnlyObjects = [];
     const windowMats = [];
     const flowDots = [];
     const uavList = [];
+    const craneRigs = [];
+    const excavatorRigs = [];
+    const truckList = [];
+    const wardTargets = [];
+    const animDummy = new THREE.Object3D();
     let moduleParts = [];
     let fndParts = [];
 
     let currentSlideIdx = 0;
     let shadowsEnabled = true;
     let layerLabelsEnabled = true;
+    let pinsEnabled = true;
+    let uiVisible = true;
+    let settingsOpen = false;
+    let legendOpen = false;
     let currentLight = 'day';
     let currentView = 'pbr';
 
     let modExplode = 0, modExplodeTarget = 0;
     let fndExplode = 0, fndExplodeTarget = 0;
+    let autoExplodeTimer = null;
     let hoveredPart = null;
 
-    const tl = { day: 12, playing: false, timer: 0 };
+    const tl = { day: 12, visualDay: 12, playing: false };
     let fpsFrames = 0, fpsLast = performance.now();
 
     function trackMat(mat, isOuter = false) {
       mat.userData.origColor = mat.color ? mat.color.clone() : null;
       mat.userData.origOpacity = mat.opacity;
       mat.userData.origTransparent = mat.transparent;
+      mat.userData.origDepthWrite = mat.depthWrite;
       mat.userData.isOuter = isOuter;
       trackedMats.push(mat);
       return mat;
+    }
+
+    // Lightweight Geometry Merger for High-FPS X-Ray Interior Structures (No external deps)
+    function mergeBoxGeoms(specs) {
+      const posArr = [], normArr = [], idxArr = [];
+      let vOffset = 0;
+      const m = new THREE.Matrix4();
+      const q = new THREE.Quaternion();
+      const e = new THREE.Euler();
+      const s = new THREE.Vector3(1, 1, 1);
+      const p = new THREE.Vector3();
+
+      for (let i = 0; i < specs.length; i++) {
+        const [w, h, d, x, y, z, rx = 0, ry = 0, rz = 0] = specs[i];
+        const g = new THREE.BoxGeometry(w, h, d);
+        e.set(rx, ry, rz);
+        q.setFromEuler(e);
+        p.set(x, y, z);
+        m.compose(p, q, s);
+        g.applyMatrix4(m);
+
+        const pos = g.attributes.position.array;
+        const norm = g.attributes.normal.array;
+        for (let j = 0; j < pos.length; j++) {
+          posArr.push(pos[j]);
+          normArr.push(norm[j]);
+        }
+        if (g.index) {
+          const idx = g.index.array;
+          for (let j = 0; j < idx.length; j++) idxArr.push(idx[j] + vOffset);
+        } else {
+          const count = pos.length / 3;
+          for (let j = 0; j < count; j++) idxArr.push(vOffset + j);
+        }
+        vOffset += pos.length / 3;
+        g.dispose();
+      }
+
+      const merged = new THREE.BufferGeometry();
+      merged.setAttribute('position', new THREE.Float32BufferAttribute(posArr, 3));
+      merged.setAttribute('normal', new THREE.Float32BufferAttribute(normArr, 3));
+      merged.setIndex(idxArr);
+      return merged;
     }
 
     function resizeRenderer() {
@@ -892,7 +1146,7 @@
 
       scene = new THREE.Scene();
       scene.background = new THREE.Color(0x93c5fd);
-      scene.fog = new THREE.Fog(0xbae6fd, 65, 190);
+      scene.fog = new THREE.Fog(0xbae6fd, 75, 220);
 
       const w = Math.max(wrap.clientWidth, 300);
       const h = Math.max(wrap.clientHeight, 300);
@@ -992,8 +1246,8 @@
       const cityInst = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), cityMat, 32);
       for (let i = 0; i < 32; i++) {
         const ang = (i / 32) * Math.PI * 2;
-        const rad = 60 + (i % 4) * 9;
-        const h = 14 + (i % 5) * 6;
+        const rad = 88 + (i % 4) * 10;
+        const h = 14 + (i % 5) * 5;
         const bw = 5.5 + (i % 3) * 1.5;
         dummy.position.set(Math.cos(ang) * rad, h / 2 - 0.18, Math.sin(ang) * rad);
         dummy.scale.set(bw, h, bw * 0.75);
@@ -1014,6 +1268,16 @@
       tlHdpe.visible = false;
       siteGroup.add(tlHdpe);
 
+      // Leading Roller Bar for HDPE Unrolling Animation
+      hdpeRoller = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.28, 0.28, 21.2, 10),
+        trackMat(new THREE.MeshPhongMaterial({ color: 0x38bdf8, shininess: 80 }))
+      );
+      hdpeRoller.rotation.x = Math.PI / 2;
+      hdpeRoller.position.set(-22, 0.24, 0);
+      hdpeRoller.visible = false;
+      siteGroup.add(hdpeRoller);
+
       // 4. Fishbone Isolation Wards: 30 Modular Wings (15 North + 15 South)
       const wallMat = trackMat(new THREE.MeshLambertMaterial({ map: Tex.wall }), true);
       const winMat = trackMat(new THREE.MeshLambertMaterial({
@@ -1028,10 +1292,12 @@
 
       winInst = new THREE.InstancedMesh(new THREE.BoxGeometry(1.31, 0.44, 6.8), winMat, 30);
 
+      wardTargets.length = 0;
       let wIdx = 0;
       for (let i = 0; i < 15; i++) {
         const wx = -18 + i * 2.0;
         [-5.3, 5.3].forEach(wz => {
+          wardTargets.push({ x: wx, z: wz, startDay: 5.2 + (wIdx / 30) * 4.5 });
           dummy.position.set(wx, 1.04, wz);
           dummy.scale.set(1, 1, 1);
           dummy.rotation.set(0, 0, 0);
@@ -1048,116 +1314,358 @@
       winInst.instanceMatrix.needsUpdate = true;
       siteGroup.add(wardInst, winInst);
 
-      // 5. Central Axis Spine (Medical Staff Clean Corridor)
+      // 4b. X-Ray Interior Structure for All 30 Fishbone Wards (3 InstancedMeshes = 3 Draw Calls)
+      const xraySteelMat = new THREE.MeshLambertMaterial({ color: 0x1d4ed8 });
+      const xrayDuctMat = new THREE.MeshLambertMaterial({ color: 0x06b6d4 });
+      const xrayEquipMat = new THREE.MeshLambertMaterial({ color: 0xf59e0b });
+      const xrayCleanMat = new THREE.MeshLambertMaterial({ color: 0x10b981 });
+
+      const wardFrameSpecs = [];
+      [-3.6, -1.8, 0, 1.8, 3.6].forEach(pz => {
+        wardFrameSpecs.push(
+          [0.07, 1.74, 0.07, -0.55, 0, pz],
+          [0.07, 1.74, 0.07, 0.55, 0, pz],
+          [1.16, 0.07, 0.07, 0, 0.83, pz],
+          [1.16, 0.07, 0.07, 0, -0.83, pz]
+        );
+      });
+      wardFrameSpecs.push(
+        [0.07, 0.07, 7.26, -0.55, 0.83, 0],
+        [0.07, 0.07, 7.26, 0.55, 0.83, 0],
+        [0.07, 0.07, 7.26, -0.55, -0.83, 0],
+        [0.07, 0.07, 7.26, 0.55, -0.83, 0]
+      );
+      const wardDuctSpecs = [
+        [0.22, 0.16, 7.0, 0, 0.62, 0],
+        [0.98, 1.24, 0.05, 0, -0.18, -1.8],
+        [0.98, 1.24, 0.05, 0, -0.18, 0],
+        [0.98, 1.24, 0.05, 0, -0.18, 1.8]
+      ];
+      const wardBedSpecs = [
+        [0.58, 0.24, 0.42, 0.16, -0.66, -2.7],
+        [0.58, 0.24, 0.42, 0.16, -0.66, -0.9],
+        [0.58, 0.24, 0.42, 0.16, -0.66, 0.9],
+        [0.58, 0.24, 0.42, 0.16, -0.66, 2.7]
+      ];
+
+      xrayWardsGroup = new THREE.Group();
+      xrayWardFrameInst = new THREE.InstancedMesh(mergeBoxGeoms(wardFrameSpecs), xraySteelMat, 30);
+      xrayWardDuctInst = new THREE.InstancedMesh(mergeBoxGeoms(wardDuctSpecs), xrayDuctMat, 30);
+      xrayWardBedInst = new THREE.InstancedMesh(mergeBoxGeoms(wardBedSpecs), xrayEquipMat, 30);
+      for (let i = 0; i < wardTargets.length; i++) {
+        const wt = wardTargets[i];
+        dummy.position.set(wt.x, 1.04, wt.z);
+        dummy.scale.set(1, 1, 1);
+        dummy.rotation.set(0, 0, 0);
+        dummy.updateMatrix();
+        xrayWardFrameInst.setMatrixAt(i, dummy.matrix);
+        xrayWardDuctInst.setMatrixAt(i, dummy.matrix);
+        xrayWardBedInst.setMatrixAt(i, dummy.matrix);
+      }
+      xrayWardFrameInst.instanceMatrix.needsUpdate = true;
+      xrayWardDuctInst.instanceMatrix.needsUpdate = true;
+      xrayWardBedInst.instanceMatrix.needsUpdate = true;
+      xrayWardsGroup.add(xrayWardFrameInst, xrayWardDuctInst, xrayWardBedInst);
+      xrayWardsGroup.visible = false;
+      xrayOnlyObjects.push(xrayWardsGroup);
+      siteGroup.add(xrayWardsGroup);
+
+      // 5. Central Axis Clean Spine (Medical Staff Passage & Buffer Hub)
       spineMesh = new THREE.Group();
-      const spineBody = new THREE.Mesh(new THREE.BoxGeometry(30.6, 2.0, 2.8), wallMat);
+      const spineBody = new THREE.Mesh(
+        new THREE.BoxGeometry(31, 2.05, 2.7),
+        trackMat(new THREE.MeshLambertMaterial({ map: Tex.wall }), true)
+      );
       spineBody.position.set(-4, 1.12, 0);
       spineBody.castShadow = true;
       spineBody.receiveShadow = true;
-      const spineTrim = new THREE.Mesh(
-        new THREE.BoxGeometry(30.8, 0.16, 3.0),
-        trackMat(new THREE.MeshLambertMaterial({ color: 0x1d6fe8 }))
+      const spineStripe = new THREE.Mesh(
+        new THREE.BoxGeometry(31.1, 0.24, 2.78),
+        trackMat(new THREE.MeshLambertMaterial({ color: 0x38bdf8 }), true)
       );
-      spineTrim.position.set(-4, 2.16, 0);
-      spineMesh.add(spineBody, spineTrim);
+      spineStripe.position.set(-4, 2.02, 0);
+
+      // X-Ray Interior for Central Spine (Portal Steel Frames + Clean Air & Oxygen Ducts)
+      const spineFrameSpecs = [];
+      for (let px = -19; px <= 11; px += 3) {
+        spineFrameSpecs.push(
+          [0.12, 1.9, 0.12, px, 1.12, -1.2],
+          [0.12, 1.9, 0.12, px, 1.12, 1.2],
+          [0.12, 0.12, 2.52, px, 2.02, 0],
+          [0.12, 0.12, 2.52, px, 0.22, 0]
+        );
+      }
+      spineFrameSpecs.push(
+        [30.1, 0.12, 0.12, -4, 2.02, -1.2],
+        [30.1, 0.12, 0.12, -4, 2.02, 1.2]
+      );
+      const xraySpineGroup = new THREE.Group();
+      xraySpineGroup.add(
+        new THREE.Mesh(mergeBoxGeoms(spineFrameSpecs), xraySteelMat),
+        new THREE.Mesh(mergeBoxGeoms([[30.0, 0.22, 0.28, -4, 1.76, -0.45]]), xrayCleanMat),
+        new THREE.Mesh(mergeBoxGeoms([[30.0, 0.14, 0.14, -4, 1.76, 0.45]]), xrayDuctMat)
+      );
+      xraySpineGroup.visible = false;
+      xrayOnlyObjects.push(xraySpineGroup);
+
+      spineMesh.add(spineBody, spineStripe, xraySpineGroup);
       siteGroup.add(spineMesh);
 
-      // 6. Medical Technology & ICU Building (Steel Frame, 4.3m High)
+      // 6. Medical Technology & ICU Building (Height 4.3m, Steel Frame Wide Span)
       icuMesh = new THREE.Group();
       const icuBody = new THREE.Mesh(
-        new THREE.BoxGeometry(10.5, 3.3, 12.2),
+        new THREE.BoxGeometry(10.6, 2.85, 12.6),
         trackMat(new THREE.MeshLambertMaterial({ map: Tex.wall, color: 0xe0f2fe }), true)
       );
-      icuBody.position.set(17.5, 1.77, -2);
+      icuBody.position.set(17.5, 1.52, -2);
       icuBody.castShadow = true;
       icuBody.receiveShadow = true;
-      const icuRoof = new THREE.Mesh(
-        new THREE.BoxGeometry(10.8, 0.25, 12.5),
-        trackMat(new THREE.MeshPhongMaterial({ color: 0x1d6fe8, shininess: 60 }))
+      const icuRoofTrim = new THREE.Mesh(
+        new THREE.BoxGeometry(10.8, 0.32, 12.8),
+        trackMat(new THREE.MeshPhongMaterial({ color: 0x2563eb, shininess: 65 }), true)
       );
-      icuRoof.position.set(17.5, 3.52, -2);
-      const icuWin = new THREE.Mesh(new THREE.BoxGeometry(10.62, 0.85, 11.4), winMat);
-      icuWin.position.set(17.5, 2.25, -2);
-      icuMesh.add(icuBody, icuRoof, icuWin);
+      icuRoofTrim.position.set(17.5, 2.98, -2);
+      const icuWin = new THREE.Mesh(
+        new THREE.BoxGeometry(10.7, 0.62, 11.4),
+        winMat
+      );
+      icuWin.position.set(17.5, 1.85, -2);
+      const icuHvac = new THREE.Mesh(
+        new THREE.BoxGeometry(4.2, 0.55, 2.4),
+        trackMat(new THREE.MeshLambertMaterial({ color: 0x64748b }))
+      );
+      icuHvac.position.set(17.5, 3.35, -2);
+
+      // X-Ray Interior for ICU & Medical Tech (Wide-Span Steel Roof Trusses + HEPA Ducts + ICU Bays)
+      const icuFrameSpecs = [];
+      [-8.0, -5.0, -2.0, 1.0, 4.0].forEach(fz => {
+        icuFrameSpecs.push(
+          [0.24, 2.7, 0.24, 12.45, 1.48, fz],
+          [0.24, 2.7, 0.24, 22.55, 1.48, fz],
+          [10.3, 0.16, 0.16, 17.5, 2.76, fz],
+          [10.3, 0.14, 0.14, 17.5, 2.28, fz],
+          [0.1, 0.48, 0.1, 14.5, 2.52, fz],
+          [0.1, 0.48, 0.1, 16.5, 2.52, fz],
+          [0.1, 0.48, 0.1, 18.5, 2.52, fz],
+          [0.1, 0.48, 0.1, 20.5, 2.52, fz],
+          [0.08, 0.62, 0.08, 13.5, 2.52, fz, 0, 0, 0.58],
+          [0.08, 0.62, 0.08, 15.5, 2.52, fz, 0, 0, -0.58],
+          [0.08, 0.62, 0.08, 17.5, 2.52, fz, 0, 0, 0.58],
+          [0.08, 0.62, 0.08, 19.5, 2.52, fz, 0, 0, -0.58],
+          [0.08, 0.62, 0.08, 21.5, 2.52, fz, 0, 0, 0.58]
+        );
+      });
+      [12.45, 15.0, 17.5, 20.0, 22.55].forEach(px => {
+        icuFrameSpecs.push([0.12, 0.12, 12.1, px, 2.76, -2]);
+      });
+      const icuDuctSpecs = [
+        [0.34, 0.24, 11.2, 15.2, 2.04, -2],
+        [0.34, 0.24, 11.2, 19.8, 2.04, -2],
+        [5.0, 0.24, 0.34, 17.5, 2.04, -2]
+      ];
+      const icuBaySpecs = [
+        [2.0, 0.62, 3.8, 17.5, 0.52, -2]
+      ];
+      [-6.2, -3.4, -0.6, 2.2].forEach(bz => {
+        icuBaySpecs.push(
+          [1.2, 0.36, 0.65, 14.1, 0.42, bz],
+          [1.2, 0.36, 0.65, 20.9, 0.42, bz]
+        );
+      });
+      const xrayIcuGroup = new THREE.Group();
+      xrayIcuGroup.add(
+        new THREE.Mesh(mergeBoxGeoms(icuFrameSpecs), xraySteelMat),
+        new THREE.Mesh(mergeBoxGeoms(icuDuctSpecs), xrayDuctMat),
+        new THREE.Mesh(mergeBoxGeoms(icuBaySpecs), xrayEquipMat)
+      );
+      xrayIcuGroup.visible = false;
+      xrayOnlyObjects.push(xrayIcuGroup);
+
+      icuMesh.add(icuBody, icuRoofTrim, icuWin, icuHvac, xrayIcuGroup);
       siteGroup.add(icuMesh);
 
-      // 7. Medical Staff 2-Story Portable Board Accommodation Area
+      // 7. 2-Story Staff Accommodation Area (Light Steel Portable Board Rooms)
       staffGroup = new THREE.Group();
-      const staffMat = trackMat(new THREE.MeshLambertMaterial({ color: 0x99f6e4 }), true);
-      const staffRoofMat = trackMat(new THREE.MeshLambertMaterial({ color: 0x0f766e }));
-      [-13.5, -5.0, 3.5].forEach(sx => {
-        const blk = new THREE.Mesh(new THREE.BoxGeometry(6.8, 3.2, 4.4), staffMat);
-        blk.position.set(sx, 1.72, 13.5);
+      const staffWallMat = trackMat(new THREE.MeshLambertMaterial({ color: 0xccfbf1 }), true);
+      const staffTrimMat = trackMat(new THREE.MeshLambertMaterial({ color: 0x14b8a6 }), true);
+      const staffFrameSpecs = [];
+      const staffDeckSpecs = [];
+      [-13, -5, 3].forEach(sx => {
+        const blk = new THREE.Mesh(new THREE.BoxGeometry(6.4, 2.95, 3.2), staffWallMat);
+        blk.position.set(sx, 1.56, 14.2);
         blk.castShadow = true;
         blk.receiveShadow = true;
-        const rf = new THREE.Mesh(new THREE.BoxGeometry(7.0, 0.18, 4.6), staffRoofMat);
-        rf.position.set(sx, 3.4, 13.5);
-        const w1 = new THREE.Mesh(new THREE.BoxGeometry(6.2, 0.45, 4.48), winMat);
-        w1.position.set(sx, 1.15, 13.5);
-        const w2 = new THREE.Mesh(new THREE.BoxGeometry(6.2, 0.45, 4.48), winMat);
-        w2.position.set(sx, 2.45, 13.5);
-        staffGroup.add(blk, rf, w1, w2);
+        const trim = new THREE.Mesh(new THREE.BoxGeometry(6.5, 0.25, 3.3), staffTrimMat);
+        trim.position.set(sx, 2.98, 14.2);
+        const w1 = new THREE.Mesh(new THREE.BoxGeometry(5.8, 0.42, 3.26), winMat);
+        w1.position.set(sx, 1.0, 14.2);
+        const w2 = new THREE.Mesh(new THREE.BoxGeometry(5.8, 0.42, 3.26), winMat);
+        w2.position.set(sx, 2.15, 14.2);
+        staffGroup.add(blk, trim, w1, w2);
+
+        // X-Ray 2-Story Light Steel Frame + Diagonal Cross-Cables + 2nd Floor Deck
+        [-3.05, -1.0, 1.0, 3.05].forEach(dx => {
+          staffFrameSpecs.push(
+            [0.1, 2.84, 0.1, sx + dx, 1.56, 12.72],
+            [0.1, 2.84, 0.1, sx + dx, 1.56, 15.68],
+            [0.1, 0.1, 3.05, sx + dx, 1.56, 14.2],
+            [0.1, 0.1, 3.05, sx + dx, 2.92, 14.2]
+          );
+        });
+        [0.2, 1.56, 2.92].forEach(fy => {
+          staffFrameSpecs.push(
+            [6.2, 0.1, 0.1, sx, fy, 12.72],
+            [6.2, 0.1, 0.1, sx, fy, 15.68]
+          );
+        });
+        // Diagonal Cross-Bracing Cables on End Bays
+        [-2.02, 2.02].forEach(bx => {
+          [12.72, 15.68].forEach(bz => {
+            staffFrameSpecs.push(
+              [0.04, 3.25, 0.04, sx + bx, 1.56, bz, 0, 0, 0.62],
+              [0.04, 3.25, 0.04, sx + bx, 1.56, bz, 0, 0, -0.62]
+            );
+          });
+        });
+        staffDeckSpecs.push([6.1, 0.1, 2.95, sx, 1.56, 14.2]);
       });
+      const xrayStaffGroup = new THREE.Group();
+      xrayStaffGroup.add(
+        new THREE.Mesh(mergeBoxGeoms(staffFrameSpecs), xraySteelMat),
+        new THREE.Mesh(mergeBoxGeoms(staffDeckSpecs), xrayCleanMat)
+      );
+      xrayStaffGroup.visible = false;
+      xrayOnlyObjects.push(xrayStaffGroup);
+      staffGroup.add(xrayStaffGroup);
       siteGroup.add(staffGroup);
 
-      // 8. Supporting Utilities: Liquid Oxygen Tanks & Sewage Treatment Station
-      const utilGroup = new THREE.Group();
-      const tankMat = trackMat(new THREE.MeshPhongMaterial({ color: 0xf59e0b, shininess: 70 }));
-      [-15, -13, -11].forEach(tx => {
-        const tank = new THREE.Mesh(new THREE.CylinderGeometry(0.65, 0.65, 3.0, 12), tankMat);
-        tank.position.set(tx, 1.62, -13.5);
+      // 8. Supporting Utility Facilities (Liquid Oxygen Station & Sewage Treatment)
+      utilitiesGroup = new THREE.Group();
+      const utilMat = trackMat(new THREE.MeshLambertMaterial({ color: 0xf59e0b }));
+      const tankMat = trackMat(new THREE.MeshPhongMaterial({ color: 0xe2e8f0, shininess: 75 }));
+      [-11, -9.2, -7.4].forEach(ox => {
+        const tank = new THREE.Mesh(new THREE.CylinderGeometry(0.65, 0.65, 3.4, 12), tankMat);
+        tank.position.set(ox, 1.78, -14.2);
         tank.castShadow = true;
-        utilGroup.add(tank);
+        utilitiesGroup.add(tank);
       });
-      const sewBox = new THREE.Mesh(
-        new THREE.BoxGeometry(9.0, 1.9, 4.2),
-        trackMat(new THREE.MeshLambertMaterial({ color: 0x334155 }))
-      );
-      sewBox.position.set(-2.5, 1.07, -14.0);
-      sewBox.castShadow = true;
-      utilGroup.add(sewBox);
-      siteGroup.add(utilGroup);
+      const sewagePool = new THREE.Mesh(new THREE.BoxGeometry(7.2, 1.1, 3.2), utilMat);
+      sewagePool.position.set(0.5, 0.62, -14.2);
+      sewagePool.castShadow = true;
+      utilitiesGroup.add(sewagePool);
+      siteGroup.add(utilitiesGroup);
 
-      // 9. Mobile Construction Cranes (Slides 1, 2 & Timeline Day 5-10)
+      // 9. Animated Mobile Construction Cranes with Swiveling Turret & Hoist Rig
       cranesGroup = new THREE.Group();
+      craneRigs.length = 0;
       const craneYel = trackMat(new THREE.MeshLambertMaterial({ color: 0xeab308 }));
       const craneDark = trackMat(new THREE.MeshLambertMaterial({ color: 0x1e293b }));
+      const cableMat = trackMat(new THREE.MeshBasicMaterial({ color: 0x94a3b8 }));
+      const hoistBoxMat = trackMat(new THREE.MeshLambertMaterial({ map: Tex.wall }), true);
+
+      const boomLen = 13.5;
+      const boomAng = 0.52;
+      const tipY = 1.0 + Math.cos(boomAng) * boomLen;
+      const tipZ = Math.sin(boomAng) * boomLen;
+
       [
-        [-21, -11, 0.55],
-        [4, -12, -0.45],
-        [-19, 10, 2.35],
-        [14, 10, -2.25]
-      ].forEach(([cx, cz, rot]) => {
+        [-21, -11, 0.55, 0.42, 0.0],
+        [4, -12, -0.45, 0.36, 1.7],
+        [-19, 10, 2.35, 0.48, 3.1],
+        [14, 10, -2.25, 0.38, 4.6]
+      ].forEach(([cx, cz, baseRot, speed, phase]) => {
         const cr = new THREE.Group();
         const base = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.9, 1.6), craneDark);
         base.position.y = 0.55;
+        cr.add(base);
+
+        // Rotating Upper Turret (Cab + Boom + Cable + Suspended Modular Unit)
+        const turret = new THREE.Group();
+        turret.rotation.y = baseRot;
+
         const cab = new THREE.Mesh(new THREE.BoxGeometry(1.5, 1.1, 1.3), craneYel);
         cab.position.y = 1.5;
-        const boom = new THREE.Mesh(new THREE.BoxGeometry(0.45, 13.5, 0.45), craneYel);
-        boom.position.set(0, 7.2, 3.8);
-        boom.rotation.x = 0.52;
-        cr.add(base, cab, boom);
+        const boom = new THREE.Mesh(new THREE.BoxGeometry(0.45, boomLen, 0.45), craneYel);
+        boom.position.set(0, 1.0 + Math.cos(boomAng) * (boomLen / 2), Math.sin(boomAng) * (boomLen / 2));
+        boom.rotation.x = boomAng;
+
+        const cable = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 1, 6), cableMat);
+        cable.position.set(0, tipY - 2.0, tipZ);
+        cable.scale.y = 4.0;
+
+        const hoistBox = new THREE.Mesh(new THREE.BoxGeometry(2.2, 1.05, 1.15), hoistBoxMat);
+        hoistBox.position.set(0, tipY - 4.5, tipZ);
+        hoistBox.castShadow = true;
+
+        turret.add(cab, boom, cable, hoistBox);
+        cr.add(turret);
         cr.position.set(cx, 0, cz);
-        cr.rotation.y = rot;
         cranesGroup.add(cr);
+        craneRigs.push({ turret, cable, hoistBox, baseRot, speed, phase, tipY, tipZ });
       });
       siteGroup.add(cranesGroup);
 
-      // 10. Timeline-Only Layers: Excavators (Day 1-2) & Pipeline Trenches (Day 2-3)
+      // 9b. Animated Flatbed Delivery Trucks Carrying Off-Site Modular Boxes
+      trucksGroup = new THREE.Group();
+      truckList.length = 0;
+      const truckCabMat = trackMat(new THREE.MeshLambertMaterial({ color: 0x2563eb }));
+      [
+        { axis: 'x', fixed: 23.6, min: -46, max: 46, pos: -32, speed: 6.5, dir: 1 },
+        { axis: 'x', fixed: 25.4, min: -46, max: 46, pos: 26, speed: 5.8, dir: -1 },
+        { axis: 'z', fixed: 30.6, min: -34, max: 34, pos: -18, speed: 5.4, dir: 1 },
+        { axis: 'z', fixed: 32.4, min: -34, max: 34, pos: 14, speed: 6.2, dir: -1 }
+      ].forEach(cfg => {
+        const trk = new THREE.Group();
+        const chassis = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.35, 1.25), craneDark);
+        chassis.position.y = 0.36;
+        const cab = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.95, 1.2), truckCabMat);
+        cab.position.set(1.25, 0.85, 0);
+        const cargo = new THREE.Mesh(new THREE.BoxGeometry(2.15, 1.05, 1.18), hoistBoxMat);
+        cargo.position.set(-0.42, 1.02, 0);
+        cargo.castShadow = true;
+        trk.add(chassis, cab, cargo);
+
+        if (cfg.axis === 'x') {
+          trk.position.set(cfg.pos, 0, cfg.fixed);
+          trk.rotation.y = cfg.dir > 0 ? 0 : Math.PI;
+        } else {
+          trk.position.set(cfg.fixed, 0, cfg.pos);
+          trk.rotation.y = cfg.dir > 0 ? -Math.PI / 2 : Math.PI / 2;
+        }
+        trucksGroup.add(trk);
+        truckList.push({ mesh: trk, ...cfg });
+      });
+      siteGroup.add(trucksGroup);
+
+      // 10. Timeline-Only Layers: Articulated Excavators (Day 1-2) & Pipeline Trenches (Day 2-3)
       tlExcavators = new THREE.Group();
+      excavatorRigs.length = 0;
       [[-14, -4], [-6, 2], [2, -5], [8, 4], [-10, 6]].forEach(([ex, ez], idx) => {
         const exc = new THREE.Group();
         const track = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.45, 1.4), craneDark);
         track.position.y = 0.34;
+        exc.add(track);
+
+        const upper = new THREE.Group();
         const body = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.9, 1.1), craneYel);
         body.position.y = 0.95;
-        const arm = new THREE.Mesh(new THREE.BoxGeometry(0.28, 2.4, 0.28), craneYel);
-        arm.position.set(1.2, 1.5, 0);
-        arm.rotation.z = -0.75;
-        exc.add(track, body, arm);
+
+        const armPivot = new THREE.Group();
+        armPivot.position.set(0.6, 1.05, 0);
+        const boomArm = new THREE.Mesh(new THREE.BoxGeometry(0.28, 2.2, 0.28), craneYel);
+        boomArm.position.set(0.55, 0.65, 0);
+        boomArm.rotation.z = -0.68;
+        const stickArm = new THREE.Mesh(new THREE.BoxGeometry(0.22, 1.45, 0.22), craneDark);
+        stickArm.position.set(1.45, 0.55, 0);
+        stickArm.rotation.z = 0.42;
+        armPivot.add(boomArm, stickArm);
+
+        upper.add(body, armPivot);
+        upper.rotation.y = idx * 1.1;
+        exc.add(upper);
         exc.position.set(ex, 0, ez);
-        exc.rotation.y = idx * 1.1;
         tlExcavators.add(exc);
+        excavatorRigs.push({ upper, armPivot, baseRot: idx * 1.1, phase: idx * 1.3 });
       });
       tlExcavators.visible = false;
       siteGroup.add(tlExcavators);
@@ -1266,7 +1774,7 @@
 
       const makeWallMat = () => trackMat(new THREE.MeshLambertMaterial({ map: Tex.wall }), true);
       const steelMat = trackMat(new THREE.MeshPhongMaterial({ color: 0x1d6fe8, shininess: 70 }));
-      const floorMat = trackMat(new THREE.MeshLambertMaterial({ map: Tex.concrete, color: 0xe2e8f0 }));
+      const floorMat = trackMat(new THREE.MeshLambertMaterial({ map: Tex.concrete, color: 0xe2e8f0 }), true);
 
       // 6. Floor Frame + Embedded Pipes
       const floorGrp = new THREE.Group();
@@ -1321,12 +1829,29 @@
       });
 
       // 5. Isolation Ward (2 Beds/Side) + Washroom
+      const bedGrp = new THREE.Group();
       const bedInst = new THREE.InstancedMesh(new THREE.BoxGeometry(1.75, 0.45, 0.9), trackMat(new THREE.MeshLambertMaterial({ color: 0x38bdf8 })), 4);
       [[-2.7, -1.4], [-2.7, 1.2], [2.7, -1.4], [2.7, 1.2]].forEach(([bx, bz], i) => {
         dummy.position.set(bx, 0.48, bz); dummy.updateMatrix();
         bedInst.setMatrixAt(i, dummy.matrix);
       });
-      addP(bedInst, [0, 0, 0], [0, 0.35, 1.2], {
+      bedGrp.add(bedInst);
+      // X-Ray Interior Headwall Medical Oxygen & Vacuum Pipelines
+      const modMedPipes = new THREE.Mesh(
+        mergeBoxGeoms([
+          [0.07, 0.07, 5.2, -3.9, 1.25, 0],
+          [0.07, 0.07, 5.2, 3.9, 1.25, 0],
+          [0.07, 0.95, 0.07, -3.9, 0.78, -1.4],
+          [0.07, 0.95, 0.07, -3.9, 0.78, 1.2],
+          [0.07, 0.95, 0.07, 3.9, 0.78, -1.4],
+          [0.07, 0.95, 0.07, 3.9, 0.78, 1.2]
+        ]),
+        new THREE.MeshLambertMaterial({ color: 0x10b981 })
+      );
+      modMedPipes.visible = false;
+      xrayOnlyObjects.push(modMedPipes);
+      bedGrp.add(modMedPipes);
+      addP(bedGrp, [0, 0, 0], [0, 0.35, 1.2], {
         id: 'mod-5', num: 5, side: 'left', color: '#38bdf8',
         anchorLocal: [-2.7, 0.7, 1.2],
         title: 'หอผู้ป่วยแยกกัก (2 เตียง) + ห้องน้ำ',
@@ -1339,7 +1864,22 @@
       const wL = new THREE.Mesh(new THREE.BoxGeometry(0.14, 2.8, 5.9), wMat); wL.position.set(-4.15, 1.64, 0); wL.castShadow = true;
       const wR = new THREE.Mesh(new THREE.BoxGeometry(0.14, 2.8, 5.9), wMat); wR.position.set(4.15, 1.64, 0); wR.castShadow = true;
       const wB = new THREE.Mesh(new THREE.BoxGeometry(8.3, 2.8, 0.14), wMat); wB.position.set(0, 1.64, -2.95); wB.castShadow = true;
-      wallGrp.add(wL, wR, wB);
+      // X-Ray Internal Cold-Formed Steel Wall Studs (500-1200mm Spacing)
+      const wallStudSpecs = [
+        [0.06, 0.06, 5.8, -4.15, 1.64, 0],
+        [0.06, 0.06, 5.8, 4.15, 1.64, 0],
+        [8.2, 0.06, 0.06, 0, 1.64, -2.95]
+      ];
+      for (let sz = -2.4; sz <= 2.45; sz += 0.96) {
+        wallStudSpecs.push([0.06, 2.74, 0.06, -4.15, 1.64, sz], [0.06, 2.74, 0.06, 4.15, 1.64, sz]);
+      }
+      for (let sx = -3.4; sx <= 3.45; sx += 0.96) {
+        wallStudSpecs.push([0.06, 2.74, 0.06, sx, 1.64, -2.95]);
+      }
+      const wallStuds = new THREE.Mesh(mergeBoxGeoms(wallStudSpecs), new THREE.MeshLambertMaterial({ color: 0x1d4ed8 }));
+      wallStuds.visible = false;
+      xrayOnlyObjects.push(wallStuds);
+      wallGrp.add(wL, wR, wB, wallStuds);
       addP(wallGrp, [0, 0, 0], [0, 0.25, -2.2], {
         id: 'mod-3', num: 3, side: 'right', color: '#e2e8f0',
         anchorLocal: [4.15, 1.64, -2.2],
@@ -1347,10 +1887,33 @@
         spec: 'Color Steel Composite Panel ถอด-ต่อขยายพื้นที่ได้อิสระ'
       });
 
-      // 1. Waterproof Insulated Roof Panel
+      // 1. Waterproof Insulated Roof Panel + X-Ray Steel Purlins & Negative-Pressure Duct
+      const roofGrp = new THREE.Group();
       const roof = new THREE.Mesh(new THREE.BoxGeometry(8.5, 0.24, 6.1), makeWallMat());
       roof.castShadow = true;
-      addP(roof, [0, 3.12, 0], [0, 3.0, 0], {
+      const roofTrussSpecs = [
+        [8.2, 0.1, 0.1, 0, -0.02, -2.85],
+        [8.2, 0.1, 0.1, 0, -0.02, 2.85],
+        [0.1, 0.1, 5.8, -4.05, -0.02, 0],
+        [0.1, 0.1, 5.8, 4.05, -0.02, 0]
+      ];
+      for (let rx = -3.0; rx <= 3.05; rx += 1.2) {
+        roofTrussSpecs.push([0.07, 0.09, 5.7, rx, -0.04, 0]);
+      }
+      const roofTruss = new THREE.Mesh(mergeBoxGeoms(roofTrussSpecs), new THREE.MeshLambertMaterial({ color: 0x1d4ed8 }));
+      const roofDuct = new THREE.Mesh(
+        mergeBoxGeoms([
+          [6.8, 0.18, 0.24, 0, -0.22, -0.4],
+          [0.24, 0.18, 3.6, 0, -0.22, 0.4],
+          [0.75, 0.26, 0.75, 0, -0.22, -1.35]
+        ]),
+        new THREE.MeshLambertMaterial({ color: 0x06b6d4 })
+      );
+      roofTruss.visible = false;
+      roofDuct.visible = false;
+      xrayOnlyObjects.push(roofTruss, roofDuct);
+      roofGrp.add(roof, roofTruss, roofDuct);
+      addP(roofGrp, [0, 3.12, 0], [0, 3.0, 0], {
         id: 'mod-1', num: 1, side: 'left', color: '#38bdf8',
         anchorLocal: [-4.2, 0, 0],
         title: 'หลังคากันซึม + ฉนวนความร้อน',
@@ -1376,16 +1939,23 @@
       // 7. Compacted Soil / Sand-Gravel Cushion (>= 60 kPa)
       const soil = new THREE.Mesh(new THREE.BoxGeometry(10, 1.1, 7), trackMat(new THREE.MeshLambertMaterial({ map: Tex.soil })));
       soil.receiveShadow = true;
-      addL(soil, 0.55, -1.6, {
-        id: 'fnd-7', num: 7, side: 'right', color: '#92400e',
+      addL(soil, 0.55, -1.65, {
+        id: 'fnd-7', num: 7, side: 'right', color: '#b45309',
         anchorLocal: [5.0, 0, 0],
-        title: 'ชั้นดินเดิมอัดแน่น / ทราย-หินคลุก (≥ 60 kPa)',
-        spec: 'ตรวจสอบกำลังรับน้ำหนักดินหรือเปลี่ยนชั้นรองพื้น'
+        title: 'ชั้นดินเดิม / ทราย-หินคลุกบดอัด',
+        spec: 'ตรวจกำลังรับน้ำหนักดิน ≥60 kPa ก่อนเทพื้นคอนกรีต'
       });
 
-      // 6. 200mm C30 Hardened Concrete Layer
-      const c30 = new THREE.Mesh(new THREE.BoxGeometry(10, 0.48, 7), trackMat(new THREE.MeshLambertMaterial({ map: Tex.concrete })));
+      // 6. 200mm C30 Hardened Concrete Layer + X-Ray Single-Layer Ø12@200 Rebar Mesh
+      const c30 = new THREE.Mesh(new THREE.BoxGeometry(10, 0.48, 7), trackMat(new THREE.MeshLambertMaterial({ map: Tex.concrete }), true));
       c30.castShadow = true; c30.receiveShadow = true;
+      const c30RebarSpecs = [];
+      for (let rz = -3.1; rz <= 3.15; rz += 0.78) c30RebarSpecs.push([9.6, 0.04, 0.04, 0, 0.04, rz]);
+      for (let rx = -4.5; rx <= 4.55; rx += 0.9) c30RebarSpecs.push([0.04, 0.04, 6.6, rx, 0.08, 0]);
+      const fndC30Rebar = new THREE.Mesh(mergeBoxGeoms(c30RebarSpecs), new THREE.MeshLambertMaterial({ color: 0xf59e0b }));
+      fndC30Rebar.visible = false;
+      xrayOnlyObjects.push(fndC30Rebar);
+      c30.add(fndC30Rebar);
       addL(c30, 1.35, -0.7, {
         id: 'fnd-6', num: 6, side: 'left', color: '#cbd5e1',
         anchorLocal: [-5.0, 0, 0],
@@ -1465,17 +2035,41 @@
     }
 
     // =========================================================================
-    // 5. LIGHTING, VIEW MODES, SHADOW TOGGLE & DYNAMIC LAYER CALLOUTS
+    // 5. LIGHTING, VIEW MODES, UI TOGGLES & DYNAMIC LAYER CALLOUTS
     // =========================================================================
-    // 5. LIGHTING, VIEW MODES, SHADOW TOGGLE & INTERACTIVES
-    // =========================================================================
+    window.toggle3DUI = function() {
+      uiVisible = !uiVisible;
+      const wrap = document.getElementById('viewport-wrap');
+      wrap.classList.toggle('ui-hidden', !uiVisible);
+      document.getElementById('icon-ui-hide').classList.toggle('hidden', !uiVisible);
+      document.getElementById('icon-ui-show').classList.toggle('hidden', uiVisible);
+      document.getElementById('text-toggle-ui').textContent = uiVisible ? 'ซ่อน UI' : 'แสดง UI';
+      const btn = document.getElementById('btn-toggle-ui');
+      btn.style.opacity = uiVisible ? '1' : '0.72';
+      if (!uiVisible && settingsOpen) toggleSettingsPanel(false);
+    };
+
+    window.toggleSettingsPanel = function(forceState) {
+      settingsOpen = typeof forceState === 'boolean' ? forceState : !settingsOpen;
+      const pop = document.getElementById('settings-popover');
+      const btn = document.getElementById('btn-settings-toggle');
+      pop.classList.toggle('hidden', !settingsOpen);
+      btn.classList.toggle('border-sky-400/70', settingsOpen);
+    };
+
+    window.toggleLegend = function() {
+      legendOpen = !legendOpen;
+      document.getElementById('hud-legend').classList.toggle('hidden', !legendOpen);
+      document.getElementById('legend-chevron').style.transform = legendOpen ? 'rotate(0deg)' : 'rotate(180deg)';
+    };
+
     window.setLightingMode = function(mode) {
       currentLight = mode;
       document.querySelectorAll('.light-btn').forEach(btn => {
         const a = btn.dataset.light === mode;
         btn.className = a
-          ? 'light-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-bp-cyan text-bp-bg transition cursor-pointer'
-          : 'light-btn px-2.5 py-1 rounded-lg text-[11px] font-medium text-bp-muted hover:text-bp-text transition cursor-pointer';
+          ? 'light-btn py-1 rounded-lg text-[11px] font-semibold bg-sky-400 text-slate-950 shadow-sm transition cursor-pointer'
+          : 'light-btn py-1 rounded-lg text-[11px] font-medium text-slate-400 hover:text-slate-100 transition cursor-pointer';
       });
       if (mode === 'day') {
         scene.background.setHex(0x93c5fd); scene.fog.color.setHex(0xbae6fd);
@@ -1500,26 +2094,44 @@
       document.querySelectorAll('.view-btn').forEach(btn => {
         const a = btn.dataset.view === mode;
         btn.className = a
-          ? 'view-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-bp-cyan text-bp-bg transition cursor-pointer'
-          : 'view-btn px-2.5 py-1 rounded-lg text-[11px] font-medium text-bp-muted hover:text-bp-text transition cursor-pointer';
+          ? 'view-btn py-1 rounded-lg text-[11px] font-semibold bg-sky-400 text-slate-950 shadow-sm transition cursor-pointer'
+          : 'view-btn py-1 rounded-lg text-[11px] font-medium text-slate-400 hover:text-slate-100 transition cursor-pointer';
       });
       trackedMats.forEach(m => {
         if (mode === 'pbr') {
           if (m.userData.origColor) m.color.copy(m.userData.origColor);
-          m.opacity = m.userData.origOpacity; m.transparent = m.userData.origTransparent; m.wireframe = false;
+          m.opacity = m.userData.origOpacity;
+          m.transparent = m.userData.origTransparent;
+          m.depthWrite = m.userData.origDepthWrite;
+          m.wireframe = false;
         } else if (mode === 'xray') {
           if (m.userData.origColor) m.color.copy(m.userData.origColor);
           m.wireframe = false;
-          if (m.userData.isOuter) { m.transparent = true; m.opacity = 0.25; }
-          else { m.opacity = m.userData.origOpacity; m.transparent = m.userData.origTransparent; }
+          if (m.userData.isOuter) {
+            m.transparent = true;
+            m.opacity = 0.16;
+            m.depthWrite = false;
+          } else {
+            m.opacity = m.userData.origOpacity;
+            m.transparent = m.userData.origTransparent;
+            m.depthWrite = m.userData.origDepthWrite;
+          }
         } else {
-          m.color.setHex(0x38bdf8); m.wireframe = true; m.transparent = true; m.opacity = 0.7;
+          m.color.setHex(0x38bdf8);
+          m.wireframe = true;
+          m.transparent = true;
+          m.opacity = 0.7;
+          m.depthWrite = m.userData.origDepthWrite;
         }
         m.needsUpdate = true;
       });
+      xrayOnlyObjects.forEach(obj => {
+        obj.visible = (mode === 'xray');
+      });
     };
 
-    window.updateModuleExplode = function(v) {
+    window.updateModuleExplode = function(v, fromUser = true) {
+      if (fromUser && autoExplodeTimer) { clearTimeout(autoExplodeTimer); autoExplodeTimer = null; }
       modExplodeTarget = Number(v);
       modExplode = modExplodeTarget;
       applyModuleExplode(modExplode);
@@ -1527,6 +2139,7 @@
     };
 
     window.toggleModuleExplode = function() {
+      if (autoExplodeTimer) { clearTimeout(autoExplodeTimer); autoExplodeTimer = null; }
       modExplodeTarget = modExplodeTarget > 50 ? 0 : 100;
       syncExplodeUI('mod', modExplodeTarget);
     };
@@ -1538,7 +2151,8 @@
       });
     }
 
-    window.updateFndExplode = function(v) {
+    window.updateFndExplode = function(v, fromUser = true) {
+      if (fromUser && autoExplodeTimer) { clearTimeout(autoExplodeTimer); autoExplodeTimer = null; }
       fndExplodeTarget = Number(v);
       fndExplode = fndExplodeTarget;
       applyFndExplode(fndExplode);
@@ -1546,6 +2160,7 @@
     };
 
     window.toggleFndExplode = function() {
+      if (autoExplodeTimer) { clearTimeout(autoExplodeTimer); autoExplodeTimer = null; }
       fndExplodeTarget = fndExplodeTarget > 50 ? 0 : 100;
       syncExplodeUI('fnd', fndExplodeTarget);
     };
@@ -1571,161 +2186,326 @@
       if (!part || !part.mesh) return;
       part.mesh.traverse(obj => {
         if (obj.material && obj.material.emissive) {
-          obj.material.emissive.setHex(active ? 0x0ea5e9 : 0x000000);
+          obj.material.emissive.setHex(active ? 0x0284c7 : 0x000000);
           obj.material.emissiveIntensity = active ? 0.55 : 0;
         }
       });
     }
 
     function buildDynamicLayerCards(parts) {
-      const layer = document.getElementById('layer-labels-layer');
-      layer.innerHTML = '';
-      parts.forEach(p => {
+      const container = document.getElementById('layer-labels-layer');
+      container.innerHTML = '';
+      parts.forEach(part => {
         const card = document.createElement('div');
-        card.id = `card-${p.id}`;
         card.className = 'layer-callout';
+        card.id = `lcard-${part.id}`;
         card.style.opacity = '0';
         card.style.pointerEvents = 'none';
         card.innerHTML = `
-          <div class="flex items-center gap-1.5 mb-0.5">
-            <span class="w-4 h-4 rounded-full text-[10px] font-mono font-bold flex items-center justify-center shrink-0 text-bp-bg" style="background:${p.color}">${p.num}</span>
-            <span class="text-[11px] font-bold text-bp-text leading-tight truncate">${p.title}</span>
+          <div class="flex items-start gap-2">
+            <span class="w-4 h-4 rounded text-[9px] font-mono font-bold flex items-center justify-center shrink-0 mt-0.5 text-slate-950" style="background:${part.color}">${part.num}</span>
+            <div class="min-w-0">
+              <div class="text-[11px] font-semibold text-white leading-tight">${part.title}</div>
+              <div class="text-[10px] text-slate-300/90 leading-snug mt-0.5">${part.spec}</div>
+            </div>
           </div>
-          <p class="text-[10px] text-bp-muted leading-snug">${p.spec}</p>
         `;
         card.addEventListener('mouseenter', () => {
-          hoveredPart = p;
-          setPartHighlight(p, true);
+          hoveredPart = part;
+          setPartHighlight(part, true);
         });
         card.addEventListener('mouseleave', () => {
-          setPartHighlight(p, false);
-          if (hoveredPart === p) hoveredPart = null;
+          if (hoveredPart === part) hoveredPart = null;
+          setPartHighlight(part, false);
         });
-        layer.appendChild(card);
+        container.appendChild(card);
       });
     }
+
+    const layerAnchorVec = new THREE.Vector3();
 
     function updateDynamicLayerCallouts(parts, explodePct) {
       const svg = document.getElementById('leader-svg');
       const wrap = document.getElementById('viewport-wrap');
       if (!svg || !wrap) return;
 
-      if (!layerLabelsEnabled || explodePct <= 8) {
-        svg.innerHTML = '';
+      const show = uiVisible && layerLabelsEnabled && explodePct > 8;
+      if (!show) {
+        if (svg.innerHTML !== '') svg.innerHTML = '';
         parts.forEach(p => {
-          const el = document.getElementById(`card-${p.id}`);
-          if (el) { el.style.opacity = '0'; el.style.pointerEvents = 'none'; }
+          const el = document.getElementById(`lcard-${p.id}`);
+          if (el) {
+            el.style.opacity = '0';
+            el.style.pointerEvents = 'none';
+          }
         });
         return;
       }
 
-      const alpha = Math.min(1, Math.max(0, (explodePct - 8) / 17));
       const w = wrap.clientWidth;
       const h = wrap.clientHeight;
-      const leftStack = [];
-      const rightStack = [];
+      const alpha = Math.min(1, (explodePct - 8) / 22);
+      const cardW = Math.min(214, Math.floor(w * 0.34));
+      const minGap = 62;
+      const topPad = 62;
+      const botPad = 96;
 
-      parts.forEach(p => {
-        const el = document.getElementById(`card-${p.id}`);
+      const leftItems = [];
+      const rightItems = [];
+
+      parts.forEach(part => {
+        const el = document.getElementById(`lcard-${part.id}`);
         if (!el) return;
-        p.mesh.updateMatrixWorld();
-        tmpVec.set(p.anchorLocal[0], p.anchorLocal[1], p.anchorLocal[2]).applyMatrix4(p.mesh.matrixWorld);
-        tmpVec.project(camera);
-        if (tmpVec.z > 1) {
+        const loc = part.anchorLocal || [0, 0, 0];
+        layerAnchorVec.set(loc[0], loc[1], loc[2]).add(part.mesh.position).project(camera);
+        if (layerAnchorVec.z > 1) {
           el.style.opacity = '0';
           el.style.pointerEvents = 'none';
           return;
         }
-        const ax = (tmpVec.x * 0.5 + 0.5) * w;
-        const ay = (-tmpVec.y * 0.5 + 0.5) * h;
-        const item = { p, el, ax, ay, y: ay };
-        if (p.side === 'left') leftStack.push(item);
-        else rightStack.push(item);
+        const ax = (layerAnchorVec.x * 0.5 + 0.5) * w;
+        const ay = (-layerAnchorVec.y * 0.5 + 0.5) * h;
+        const item = { part, el, ax, ay, y: ay };
+        if (part.side === 'left') leftItems.push(item);
+        else rightItems.push(item);
       });
 
-      const resolveStack = (stack, isLeft) => {
-        stack.sort((a, b) => a.ay - b.ay);
-        const minGap = 54;
-        const topBound = 86;
-        const botBound = h - 98;
-        for (let i = 1; i < stack.length; i++) {
-          if (stack[i].y - stack[i - 1].y < minGap) {
-            stack[i].y = stack[i - 1].y + minGap;
-          }
+      const resolveSide = (items) => {
+        items.sort((a, b) => a.ay - b.ay);
+        for (let i = 0; i < items.length; i++) {
+          const prevY = i === 0 ? topPad : items[i - 1].y + minGap;
+          items[i].y = Math.max(items[i].y, prevY);
         }
-        if (stack.length && stack[stack.length - 1].y > botBound) {
-          const shift = stack[stack.length - 1].y - botBound;
-          stack.forEach(it => { it.y -= shift; });
+        for (let i = items.length - 1; i >= 0; i--) {
+          const maxY = i === items.length - 1 ? h - botPad : items[i + 1].y - minGap;
+          if (items[i].y > maxY) items[i].y = Math.max(topPad, maxY);
         }
-        for (let i = stack.length - 2; i >= 0; i--) {
-          if (stack[i + 1].y - stack[i].y < minGap) {
-            stack[i].y = stack[i + 1].y - minGap;
-          }
-        }
-        if (stack.length && stack[0].y < topBound) {
-          stack[0].y = topBound;
-          for (let i = 1; i < stack.length; i++) {
-            if (stack[i].y - stack[i - 1].y < minGap) {
-              stack[i].y = stack[i - 1].y + minGap;
-            }
-          }
-        }
-
-        const cardW = Math.min(215, w * 0.34);
-        const cardX = isLeft ? 14 : Math.max(14, w - cardW - 14);
-        let paths = '';
-
-        stack.forEach(it => {
-          it.el.style.opacity = String(alpha);
-          it.el.style.pointerEvents = alpha > 0.35 ? 'auto' : 'none';
-          it.el.style.left = `${cardX}px`;
-          it.el.style.top = `${it.y - 22}px`;
-
-          const edgeX = isLeft ? cardX + cardW : cardX;
-          const elbowX = isLeft ? edgeX + 14 : edgeX - 14;
-          const isHov = hoveredPart === it.p;
-          const strokeCol = isHov ? '#38bdf8' : it.p.color;
-          const strokeW = isHov ? 2.2 : 1.4;
-          paths += `<polyline points="${it.ax.toFixed(1)},${it.ay.toFixed(1)} ${elbowX.toFixed(1)},${it.y.toFixed(1)} ${edgeX.toFixed(1)},${it.y.toFixed(1)}" fill="none" stroke="${strokeCol}" stroke-width="${strokeW}" stroke-opacity="${(alpha * 0.9).toFixed(2)}" />`;
-          paths += `<circle cx="${it.ax.toFixed(1)}" cy="${it.ay.toFixed(1)}" r="${isHov ? 4.5 : 3.4}" fill="${strokeCol}" fill-opacity="${alpha.toFixed(2)}" stroke="#071529" stroke-width="1.2" />`;
-        });
-        return paths;
       };
 
-      svg.innerHTML = resolveStack(leftStack, true) + resolveStack(rightStack, false);
+      resolveSide(leftItems);
+      resolveSide(rightItems);
+
+      const svgParts = [];
+      const placeItems = (items, isLeft) => {
+        items.forEach(it => {
+          const x = isLeft ? 14 : Math.max(14, w - cardW - 14);
+          const cardH = it.el.offsetHeight || 52;
+          const cy = it.y + cardH * 0.5;
+          it.el.style.left = `${x}px`;
+          it.el.style.top = `${it.y}px`;
+          it.el.style.opacity = String(alpha);
+          it.el.style.pointerEvents = alpha > 0.35 ? 'auto' : 'none';
+
+          const edgeX = isLeft ? x + cardW : x;
+          const elbowX = isLeft ? edgeX + 18 : edgeX - 18;
+          const isHov = hoveredPart === it.part;
+          const stroke = isHov ? '#38bdf8' : it.part.color;
+          const sw = isHov ? 2 : 1.25;
+          const op = (isHov ? 0.95 : 0.68) * alpha;
+
+          svgParts.push(
+            `<polyline points="${edgeX.toFixed(1)},${cy.toFixed(1)} ${elbowX.toFixed(1)},${cy.toFixed(1)} ${it.ax.toFixed(1)},${it.ay.toFixed(1)}" fill="none" stroke="${stroke}" stroke-width="${sw}" stroke-opacity="${op.toFixed(2)}" />`,
+            `<circle cx="${it.ax.toFixed(1)}" cy="${it.ay.toFixed(1)}" r="${isHov ? 4.2 : 3.2}" fill="${stroke}" fill-opacity="${op.toFixed(2)}" />`
+          );
+        });
+      };
+
+      placeItems(leftItems, true);
+      placeItems(rightItems, false);
+      svg.innerHTML = svgParts.join('');
     }
 
-    window.setTimelineDay = function(day) {
-      tl.day = day;
-      const el = document.getElementById('val-tl-day'); if (el) el.textContent = `Day ${day} / 12`;
-      const sl = document.getElementById('slider-tl'); if (sl) sl.value = day;
-      applyTimelineDay(day, true);
+    window.setTimelineDay = function(day, immediate = false) {
+      tl.day = Math.max(1, Math.min(12, Number(day)));
+      if (immediate) {
+        tl.visualDay = tl.day;
+        applyTimelineDay(tl.visualDay, true);
+      }
+      updateTimelineHUD(tl.day);
     };
+
+    function updateTimelineHUD(dayVal) {
+      const rounded = Math.max(1, Math.min(12, Math.round(dayVal)));
+      const el = document.getElementById('val-tl-day');
+      if (el) el.textContent = `Day ${rounded} / 12`;
+      const sl = document.getElementById('slider-tl');
+      if (sl) sl.value = dayVal.toFixed(1);
+      const st = document.getElementById('val-tl-status');
+      if (st) {
+        if (dayVal < 2.5) st.textContent = 'กำลังปรับระดับดิน & ขุดร่องฝังท่อ';
+        else if (dayVal < 4.3) st.textContent = 'กำลังคลี่แผ่นกันซึม HDPE & ตั้งที่พัก';
+        else if (dayVal < 5.6) st.textContent = 'กำลังประกอบแกนกลาง & ฐานรากแถบ';
+        else if (dayVal < 9.5) st.textContent = 'เครนกำลังยกติดตั้งหอผู้ป่วย 30 หอ';
+        else if (dayVal < 11.4) st.textContent = 'กำลังติดตั้งอาคาร ICU & อุปกรณ์แพทย์';
+        else st.textContent = 'เปิดไฟตรวจรับ & ส่งมอบพื้นที่ 100%';
+      }
+      highlightActiveTimelineStep(rounded);
+    }
+
+    function highlightActiveTimelineStep(day) {
+      document.querySelectorAll('.tl-step-btn').forEach(btn => {
+        const [minD, maxD] = (btn.dataset.tlRange || '0-0').split('-').map(Number);
+        const active = day >= minD && day <= maxD;
+        btn.classList.toggle('bg-sky-400/10', active);
+      });
+    }
 
     window.toggleTimelinePlay = function() {
       tl.playing = !tl.playing;
       const b = document.getElementById('btn-tl-play');
       if (b) b.textContent = tl.playing ? '⏸ หยุด' : '▶ เล่น';
-      if (tl.playing && tl.day >= 12) setTimelineDay(1);
+      if (tl.playing && tl.visualDay >= 11.9) {
+        tl.day = 1;
+        tl.visualDay = 1;
+        applyTimelineDay(1, true);
+        updateTimelineHUD(1);
+      }
     };
 
-    function applyTimelineDay(day, allowLight) {
-      tlExcavators.visible = day <= 2;
-      tlTrenches.visible = day >= 2 && day <= 3;
-      tlHdpe.visible = day >= 3;
-      spineMesh.visible = day >= 5;
-      icuMesh.visible = day >= 9;
-      staffGroup.visible = day >= 4;
-      cranesGroup.visible = day >= 5 && day <= 10;
+    function easeOutCubic(t) {
+      const c = Math.max(0, Math.min(1, t));
+      return 1 - Math.pow(1 - c, 3);
+    }
 
-      // Instant GPU InstancedMesh count update (Zero allocation!)
-      const count = day < 6 ? 0 : Math.min(30, Math.floor(((day - 5) / 5) * 30));
-      wardInst.count = count;
-      winInst.count = count;
+    function setAllSiteObjectsResting() {
+      // Restore all 30 wards to resting positions
+      for (let i = 0; i < wardTargets.length; i++) {
+        const wt = wardTargets[i];
+        animDummy.position.set(wt.x, 1.04, wt.z);
+        animDummy.scale.set(1, 1, 1);
+        animDummy.rotation.set(0, 0, 0);
+        animDummy.updateMatrix();
+        wardInst.setMatrixAt(i, animDummy.matrix);
+        xrayWardFrameInst.setMatrixAt(i, animDummy.matrix);
+        xrayWardDuctInst.setMatrixAt(i, animDummy.matrix);
+        xrayWardBedInst.setMatrixAt(i, animDummy.matrix);
+
+        animDummy.position.set(wt.x, 1.25, wt.z);
+        animDummy.updateMatrix();
+        winInst.setMatrixAt(i, animDummy.matrix);
+      }
+      wardInst.count = 30;
+      winInst.count = 30;
+      xrayWardFrameInst.count = 30;
+      xrayWardDuctInst.count = 30;
+      xrayWardBedInst.count = 30;
+      wardInst.instanceMatrix.needsUpdate = true;
+      winInst.instanceMatrix.needsUpdate = true;
+      xrayWardFrameInst.instanceMatrix.needsUpdate = true;
+      xrayWardDuctInst.instanceMatrix.needsUpdate = true;
+      xrayWardBedInst.instanceMatrix.needsUpdate = true;
+
+      // Restore all buildings & site layers to ground level (prevents floating when leaving Slide 7 mid-animation)
+      spineMesh.position.set(0, 0, 0);
+      spineMesh.scale.set(1, 1, 1);
+      staffGroup.position.set(0, 0, 0);
+      staffGroup.scale.set(1, 1, 1);
+      icuMesh.position.set(0, 0, 0);
+      icuMesh.scale.set(1, 1, 1);
+      utilitiesGroup.position.set(0, 0, 0);
+      utilitiesGroup.scale.set(1, 1, 1);
+      tlHdpe.position.set(-4, 0.07, 0);
+      tlHdpe.scale.set(1, 1, 1);
+      hdpeRoller.visible = false;
+      tlTrenches.scale.set(1, 1, 1);
+    }
+
+    function applyTimelineDay(d, allowLight) {
+      // 1. Excavators (Day 1.0 - 2.9)
+      tlExcavators.visible = d <= 2.9;
+
+      // 2. Pipeline Trenches Growing (Day 1.6 - 3.6)
+      const trenchP = easeOutCubic((d - 1.5) / 1.1);
+      tlTrenches.visible = d >= 1.5 && d <= 3.7;
+      if (tlTrenches.visible) {
+        tlTrenches.scale.set(Math.max(0.01, trenchP), 1, 1);
+      }
+
+      // 3. HDPE Waterproof Membrane Smooth Unrolling (Day 2.7 - 4.1)
+      const hdpeP = easeOutCubic((d - 2.7) / 1.35);
+      tlHdpe.visible = d >= 2.7;
+      if (tlHdpe.visible) {
+        const s = Math.max(0.005, hdpeP);
+        tlHdpe.scale.set(s, 1, 1);
+        tlHdpe.position.x = -22 + (36 * s) / 2;
+        hdpeRoller.visible = hdpeP > 0.01 && hdpeP < 0.99;
+        hdpeRoller.position.x = -22 + 36 * s;
+      } else {
+        hdpeRoller.visible = false;
+      }
+
+      // 4. Staff Accommodation Smooth Drop-in (Day 3.4 - 4.8)
+      const staffP = easeOutCubic((d - 3.4) / 1.2);
+      staffGroup.visible = d >= 3.4;
+      if (staffGroup.visible) {
+        staffGroup.position.y = (1 - staffP) * 5.5;
+        staffGroup.scale.setScalar(0.85 + 0.15 * staffP);
+      }
+
+      // 5. Central Axis Clean Spine Assembly (Day 4.4 - 5.8)
+      const spineP = easeOutCubic((d - 4.4) / 1.2);
+      spineMesh.visible = d >= 4.4;
+      if (spineMesh.visible) {
+        spineMesh.position.y = (1 - spineP) * 4.5;
+        spineMesh.scale.set(Math.max(0.05, spineP), 1, 1);
+      }
+
+      // 6. Staggered Crane Drop-in for All 30 Modular Isolation Wards (Day 5.2 - 10.6)
+      let activeCount = 0;
+      for (let i = 0; i < wardTargets.length; i++) {
+        const wt = wardTargets[i];
+        if (d < wt.startDay) break;
+        const wp = easeOutCubic((d - wt.startDay) / 0.85);
+        const dropOffset = (1 - wp) * 7.8;
+        const sc = 0.75 + 0.25 * wp;
+
+        animDummy.position.set(wt.x, 1.04 + dropOffset, wt.z);
+        animDummy.scale.set(sc, sc, sc);
+        animDummy.rotation.set(0, (1 - wp) * 0.22, 0);
+        animDummy.updateMatrix();
+        wardInst.setMatrixAt(i, animDummy.matrix);
+        xrayWardFrameInst.setMatrixAt(i, animDummy.matrix);
+        xrayWardDuctInst.setMatrixAt(i, animDummy.matrix);
+        xrayWardBedInst.setMatrixAt(i, animDummy.matrix);
+
+        animDummy.position.set(wt.x, 1.25 + dropOffset, wt.z);
+        animDummy.updateMatrix();
+        winInst.setMatrixAt(i, animDummy.matrix);
+        activeCount++;
+      }
+      wardInst.count = activeCount;
+      winInst.count = activeCount;
+      xrayWardFrameInst.count = activeCount;
+      xrayWardDuctInst.count = activeCount;
+      xrayWardBedInst.count = activeCount;
+      wardInst.instanceMatrix.needsUpdate = true;
+      winInst.instanceMatrix.needsUpdate = true;
+      xrayWardFrameInst.instanceMatrix.needsUpdate = true;
+      xrayWardDuctInst.instanceMatrix.needsUpdate = true;
+      xrayWardBedInst.instanceMatrix.needsUpdate = true;
+
+      // 7. Supporting Utilities (Oxygen Station & Sewage Treatment: Day 8.0 - 10.2) & ICU Building (Day 8.8 - 11.0)
+      const utilP = easeOutCubic((d - 8.0) / 1.8);
+      utilitiesGroup.visible = d >= 8.0;
+      if (utilitiesGroup.visible) {
+        utilitiesGroup.position.y = (1 - utilP) * 4.5;
+        utilitiesGroup.scale.setScalar(0.8 + 0.2 * utilP);
+      }
+
+      const icuP = easeOutCubic((d - 8.8) / 2.0);
+      icuMesh.visible = d >= 8.8;
+      if (icuMesh.visible) {
+        icuMesh.position.y = (1 - icuP) * 6.5;
+        icuMesh.scale.set(0.85 + 0.15 * icuP, 0.75 + 0.25 * icuP, 0.85 + 0.15 * icuP);
+      }
+
+      // 8. Active Cranes & Delivery Trucks
+      cranesGroup.visible = d >= 4.5 && d <= 10.9;
+      trucksGroup.visible = d >= 2.5 && d <= 11.2;
 
       if (allowLight) {
-        if (day === 12) setLightingMode('night');
-        else if (currentLight === 'night') setLightingMode('day');
+        if (d >= 11.5 && currentLight !== 'night') setLightingMode('night');
+        else if (d < 11.5 && currentLight === 'night') setLightingMode('day');
       }
     }
 
@@ -1733,15 +2513,17 @@
     // 6. SLIDE SWITCHER & 60 FPS RENDER LOOP
     // =========================================================================
     function renderSlide(idx) {
+      if (autoExplodeTimer) { clearTimeout(autoExplodeTimer); autoExplodeTimer = null; }
       currentSlideIdx = Math.max(0, Math.min(SLIDES.length - 1, idx));
       const slide = SLIDES[currentSlideIdx];
+      if (slide.id !== 7) tl.playing = false;
 
       document.getElementById('slide-content').innerHTML = slide.render();
       document.getElementById('hud-scene-title').textContent = slide.hudTitle;
       document.getElementById('hud-legend').innerHTML = slide.legend.map(i => `
         <div class="flex items-center gap-2 py-0.5">
-          <span class="w-2.5 h-2.5 rounded-sm shrink-0 border border-white/25" style="background:${i.color}"></span>
-          <span class="text-bp-text/95">${i.label}</span>
+          <span class="w-2.5 h-2.5 rounded-sm shrink-0 border border-white/20" style="background:${i.color}"></span>
+          <span class="text-slate-200/90 leading-snug">${i.label}</span>
         </div>
       `).join('');
 
@@ -1752,8 +2534,8 @@
 
       document.querySelectorAll('.slide-dot').forEach((d, i) => {
         d.className = i === currentSlideIdx
-          ? 'slide-dot w-6 h-2 rounded-full bg-bp-cyan transition-all cursor-pointer'
-          : 'slide-dot w-2 h-2 rounded-full bg-bp-border hover:bg-bp-muted transition-all cursor-pointer';
+          ? 'slide-dot w-5 h-1 rounded-full bg-sky-400 transition-all cursor-pointer'
+          : 'slide-dot w-1.5 h-1 rounded-full bg-white/15 hover:bg-white/35 transition-all cursor-pointer';
       });
 
       // Toggle ONLY the 3 Shared Groups
@@ -1766,17 +2548,22 @@
         zoningOverlay.visible = (slide.id === 4);
         uavOverlay.visible = (slide.id === 8);
         if (slide.id === 7) {
-          applyTimelineDay(tl.day, false);
+          // Auto-start smooth 12-day construction animation upon entering Slide 7
+          tl.day = 1;
+          tl.visualDay = 1;
+          tl.playing = true;
+          applyTimelineDay(1, false);
         } else {
+          setAllSiteObjectsResting();
           tlExcavators.visible = false;
           tlTrenches.visible = false;
           tlHdpe.visible = (slide.id === 4);
           spineMesh.visible = true;
           icuMesh.visible = true;
           staffGroup.visible = true;
-          wardInst.count = 30;
-          winInst.count = 30;
+          utilitiesGroup.visible = true;
           cranesGroup.visible = (slide.id === 1 || slide.id === 2);
+          trucksGroup.visible = (slide.id === 1 || slide.id === 2);
         }
       }
 
@@ -1796,57 +2583,70 @@
       document.getElementById('leader-svg').innerHTML = '';
       if (slide.id === 5) buildDynamicLayerCards(moduleParts);
       else if (slide.id === 6) buildDynamicLayerCards(fndParts);
-
-      // Contextual Bottom-Right Slider
+      // Contextual Bottom-Right Studio Dock
       const ctxWrap = document.getElementById('hud-contextual');
       ctxWrap.innerHTML = '';
       if (slide.id === 5) {
         ctxWrap.innerHTML = `
-          <div id="explode-hint-badge" class="hint-pulse bg-bp-blue/90 border border-bp-cyan text-white text-[11px] px-3 py-1 rounded-full shadow-lg">
-            เลื่อนแถบเพื่อแยกดูชื่อและหน้าที่ของแต่ละชั้น
+          <div id="explode-hint-badge" class="glass-panel text-slate-200 text-[10px] px-3 py-1 rounded-full">
+            เลื่อนเพื่อแยกดูชื่อและหน้าที่ของแต่ละชั้น
           </div>
-          <div class="bg-bp-bg/92 border border-bp-border rounded-xl p-3 shadow-lg w-64">
-            <div class="flex justify-between items-center text-xs mb-1.5">
-              <span class="text-bp-text font-medium">แยกชิ้นส่วนโมดูล</span>
-              <span id="val-mod-ex" class="font-mono text-bp-cyan font-bold">0%</span>
+          <div class="glass-panel rounded-2xl px-3.5 py-2.5 w-60">
+            <div class="flex justify-between items-center text-[11px] mb-2">
+              <span class="text-slate-200 font-medium">แยกชิ้นส่วนโมดูล</span>
+              <span id="val-mod-ex" class="font-mono text-sky-400">0%</span>
             </div>
-            <div class="flex items-center gap-2">
-              <button id="btn-mod-toggle" onclick="toggleModuleExplode()" class="px-2.5 py-1 rounded-lg bg-bp-blue hover:bg-bp-cyan hover:text-bp-bg text-white text-[11px] font-semibold cursor-pointer shrink-0 transition">แยกทุกชั้น</button>
+            <div class="flex items-center gap-2.5">
+              <button id="btn-mod-toggle" onclick="toggleModuleExplode()" class="px-2.5 py-1 rounded-lg bg-sky-400/90 hover:bg-sky-300 text-slate-950 text-[10px] font-semibold cursor-pointer shrink-0 transition">แยกทุกชั้น</button>
               <input id="slider-mod-ex" type="range" min="0" max="100" value="0" class="w-full bp-slider" oninput="updateModuleExplode(this.value)" />
             </div>
           </div>
         `;
-        updateModuleExplode(0);
+        updateModuleExplode(0, false);
+        autoExplodeTimer = setTimeout(() => {
+          if (SLIDES[currentSlideIdx].id === 5 && modExplodeTarget === 0) {
+            modExplodeTarget = 100;
+            syncExplodeUI('mod', 100);
+          }
+        }, 2000);
       } else if (slide.id === 6) {
         ctxWrap.innerHTML = `
-          <div id="explode-hint-badge" class="hint-pulse bg-bp-blue/90 border border-bp-cyan text-white text-[11px] px-3 py-1 rounded-full shadow-lg">
-            เลื่อนแถบเพื่อแยกดูชื่อและหน้าที่ของแต่ละชั้น
+          <div id="explode-hint-badge" class="glass-panel text-slate-200 text-[10px] px-3 py-1 rounded-full">
+            เลื่อนเพื่อแยกดูชื่อและหน้าที่ของแต่ละชั้น
           </div>
-          <div class="bg-bp-bg/92 border border-bp-border rounded-xl p-3 shadow-lg w-64">
-            <div class="flex justify-between items-center text-xs mb-1.5">
-              <span class="text-bp-text font-medium">แยกชั้นฐานราก (7 ชั้น)</span>
-              <span id="val-fnd-ex" class="font-mono text-bp-cyan font-bold">0%</span>
+          <div class="glass-panel rounded-2xl px-3.5 py-2.5 w-60">
+            <div class="flex justify-between items-center text-[11px] mb-2">
+              <span class="text-slate-200 font-medium">แยกชั้นฐานราก</span>
+              <span id="val-fnd-ex" class="font-mono text-sky-400">0%</span>
             </div>
-            <div class="flex items-center gap-2">
-              <button id="btn-fnd-toggle" onclick="toggleFndExplode()" class="px-2.5 py-1 rounded-lg bg-bp-blue hover:bg-bp-cyan hover:text-bp-bg text-white text-[11px] font-semibold cursor-pointer shrink-0 transition">แยกทุกชั้น</button>
+            <div class="flex items-center gap-2.5">
+              <button id="btn-fnd-toggle" onclick="toggleFndExplode()" class="px-2.5 py-1 rounded-lg bg-sky-400/90 hover:bg-sky-300 text-slate-950 text-[10px] font-semibold cursor-pointer shrink-0 transition">แยกทุกชั้น</button>
               <input id="slider-fnd-ex" type="range" min="0" max="100" value="0" class="w-full bp-slider" oninput="updateFndExplode(this.value)" />
             </div>
           </div>
         `;
-        updateFndExplode(0);
+        updateFndExplode(0, false);
+        autoExplodeTimer = setTimeout(() => {
+          if (SLIDES[currentSlideIdx].id === 6 && fndExplodeTarget === 0) {
+            fndExplodeTarget = 100;
+            syncExplodeUI('fnd', 100);
+          }
+        }, 2000);
       } else if (slide.id === 7) {
         ctxWrap.innerHTML = `
-          <div class="bg-bp-bg/90 border border-bp-border rounded-xl p-3 shadow-lg w-64">
-            <div class="flex justify-between items-center text-xs mb-1.5">
-              <span class="text-bp-text font-medium">ไทม์ไลน์ก่อสร้าง 12 วัน</span>
-              <span id="val-tl-day" class="font-mono text-bp-cyan font-bold">Day ${tl.day} / 12</span>
+          <div class="glass-panel rounded-2xl px-3.5 py-2.5 w-64">
+            <div class="flex justify-between items-center text-[11px] mb-1">
+              <span class="text-slate-200 font-medium">ไทม์ไลน์ 12 วัน</span>
+              <span id="val-tl-day" class="font-mono text-sky-400">Day 1 / 12</span>
             </div>
-            <div class="flex items-center gap-2">
-              <button id="btn-tl-play" onclick="toggleTimelinePlay()" class="px-2.5 py-1 rounded-lg bg-bp-blue text-white text-[11px] font-bold cursor-pointer shrink-0">▶ เล่น</button>
-              <input id="slider-tl" type="range" min="1" max="12" value="${tl.day}" class="w-full bp-slider" oninput="setTimelineDay(parseInt(this.value,10))" />
+            <div id="val-tl-status" class="text-[10px] text-slate-400 mb-2 truncate">กำลังปรับระดับดิน & ขุดร่องฝังท่อ</div>
+            <div class="flex items-center gap-2.5">
+              <button id="btn-tl-play" onclick="toggleTimelinePlay()" class="px-2.5 py-1 rounded-lg bg-sky-400/90 hover:bg-sky-300 text-slate-950 text-[10px] font-semibold cursor-pointer shrink-0 transition">⏸ หยุด</button>
+              <input id="slider-tl" type="range" min="1" max="12" step="0.1" value="1" class="w-full bp-slider" oninput="tl.playing=false; document.getElementById('btn-tl-play').textContent='▶ เล่น'; setTimelineDay(parseFloat(this.value), true)" />
             </div>
           </div>
         `;
+        updateTimelineHUD(tl.visualDay);
       }
 
       setLightingMode(slide.defaultLight);
@@ -1860,7 +2660,7 @@
       const dt = Math.min(clock.getDelta(), 0.05);
       const elapsed = clock.getElapsedTime();
 
-      controller.update();
+      controller.update(dt);
 
       // Slide 4: Lightweight Flow Dots
       if (zoningOverlay.visible) {
@@ -1872,13 +2672,53 @@
         }
       }
 
-      // Slide 7: Timeline Auto-play
-      if (SLIDES[currentSlideIdx].id === 7 && tl.playing) {
-        tl.timer += dt;
-        if (tl.timer >= 0.8) {
-          tl.timer = 0;
-          if (tl.day < 12) setTimelineDay(tl.day + 1);
-          else toggleTimelinePlay();
+      // Live Construction Machinery Animations (Slides 1, 2 & 7)
+      if (siteGroup.visible && cranesGroup.visible) {
+        for (let i = 0; i < craneRigs.length; i++) {
+          const r = craneRigs[i];
+          r.turret.rotation.y = r.baseRot + Math.sin(elapsed * r.speed + r.phase) * 0.42;
+          const cableLen = 2.4 + (Math.sin(elapsed * 1.15 + r.phase) * 0.5 + 0.5) * 4.8;
+          r.cable.scale.y = cableLen;
+          r.cable.position.y = r.tipY - cableLen / 2;
+          r.hoistBox.position.y = r.tipY - cableLen - 0.52;
+          r.hoistBox.rotation.y = Math.sin(elapsed * 0.9 + r.phase) * 0.25;
+        }
+      }
+
+      if (siteGroup.visible && tlExcavators.visible) {
+        for (let i = 0; i < excavatorRigs.length; i++) {
+          const ex = excavatorRigs[i];
+          ex.upper.rotation.y = ex.baseRot + Math.sin(elapsed * 1.4 + ex.phase) * 0.55;
+          ex.armPivot.rotation.z = Math.sin(elapsed * 2.8 + ex.phase) * 0.28;
+        }
+      }
+
+      if (siteGroup.visible && trucksGroup.visible) {
+        for (let i = 0; i < truckList.length; i++) {
+          const t = truckList[i];
+          t.pos += t.speed * t.dir * dt;
+          if (t.dir > 0 && t.pos > t.max) t.pos = t.min;
+          if (t.dir < 0 && t.pos < t.min) t.pos = t.max;
+          if (t.axis === 'x') t.mesh.position.x = t.pos;
+          else t.mesh.position.z = t.pos;
+        }
+      }
+
+      // Slide 7: Smooth Continuous Construction Timeline Animation
+      if (SLIDES[currentSlideIdx].id === 7) {
+        if (tl.playing) {
+          tl.visualDay = Math.min(12, tl.visualDay + dt * 0.85);
+          tl.day = tl.visualDay;
+          applyTimelineDay(tl.visualDay, true);
+          updateTimelineHUD(tl.visualDay);
+          if (tl.visualDay >= 12) {
+            tl.playing = false;
+            const b = document.getElementById('btn-tl-play');
+            if (b) b.textContent = '▶ เล่นซ้ำ';
+          }
+        } else if (Math.abs(tl.day - tl.visualDay) > 0.01) {
+          tl.visualDay += (tl.day - tl.visualDay) * Math.min(1, dt * 6.5);
+          applyTimelineDay(tl.visualDay, true);
         }
       }
 
@@ -1895,9 +2735,11 @@
       // Smooth Explode Animation & Dynamic Layer Callouts (Slides 5 & 6)
       const activeSlide = SLIDES[currentSlideIdx];
       let hideOverviewPins = false;
+      const explodeEase = Math.min(1, dt * 4.2);
       if (activeSlide.id === 5) {
         if (Math.abs(modExplodeTarget - modExplode) > 0.15) {
-          modExplode += (modExplodeTarget - modExplode) * 0.12;
+          modExplode += (modExplodeTarget - modExplode) * explodeEase;
+          if (Math.abs(modExplodeTarget - modExplode) <= 0.15) modExplode = modExplodeTarget;
           applyModuleExplode(modExplode);
           syncExplodeUI('mod', modExplode);
         }
@@ -1905,7 +2747,8 @@
         hideOverviewPins = modExplode > 8 && layerLabelsEnabled;
       } else if (activeSlide.id === 6) {
         if (Math.abs(fndExplodeTarget - fndExplode) > 0.15) {
-          fndExplode += (fndExplodeTarget - fndExplode) * 0.12;
+          fndExplode += (fndExplodeTarget - fndExplode) * explodeEase;
+          if (Math.abs(fndExplodeTarget - fndExplode) <= 0.15) fndExplode = fndExplodeTarget;
           applyFndExplode(fndExplode);
           syncExplodeUI('fnd', fndExplode);
         }
@@ -1921,7 +2764,7 @@
         for (let i = 0; i < pins.length; i++) {
           const el = document.getElementById(`pin-${i}`);
           if (!el) continue;
-          if (hideOverviewPins) {
+          if (!uiVisible || !pinsEnabled || hideOverviewPins) {
             el.style.opacity = '0';
             continue;
           }
@@ -1945,9 +2788,7 @@
         const fpsEl = document.getElementById('hud-fps');
         if (fpsEl) {
           fpsEl.textContent = `${fps} FPS`;
-          fpsEl.className = fps >= 50
-            ? 'font-mono text-[10px] font-bold px-2 py-0.5 rounded-md bg-bp-bg/85 border border-emerald-500/50 text-emerald-400 shadow'
-            : 'font-mono text-[10px] font-bold px-2 py-0.5 rounded-md bg-bp-bg/85 border border-amber-500/50 text-amber-400 shadow';
+          fpsEl.className = fps >= 50 ? 'text-emerald-400 font-semibold' : 'text-amber-400 font-semibold';
         }
         const callEl = document.getElementById('hud-calls');
         if (callEl) callEl.textContent = `Draw: ${renderer.info.render.calls}`;
@@ -1960,7 +2801,7 @@
       const dotsWrap = document.getElementById('slide-dots');
       SLIDES.forEach((_, i) => {
         const b = document.createElement('button');
-        b.className = 'slide-dot w-2 h-2 rounded-full bg-bp-border cursor-pointer';
+        b.className = 'slide-dot w-1.5 h-1.5 rounded-full bg-slate-600 cursor-pointer';
         b.title = `สไลด์ ${i + 1}`;
         b.onclick = () => renderSlide(i);
         dotsWrap.appendChild(b);
@@ -1971,29 +2812,37 @@
       window.addEventListener('keydown', e => {
         if (e.key === 'ArrowRight') renderSlide(currentSlideIdx + 1);
         if (e.key === 'ArrowLeft') renderSlide(currentSlideIdx - 1);
+        if (e.key === 'h' || e.key === 'H') toggle3DUI();
       });
 
-      document.getElementById('btn-reset-cam').onclick = () => {
+      const resetBtn = document.getElementById('btn-reset-cam');
+      controller.onAutoRotateChange = (active) => {
+        resetBtn.classList.toggle('text-sky-400', !active);
+        resetBtn.classList.toggle('text-slate-200', active);
+      };
+      resetBtn.onclick = () => {
         const c = SLIDES[currentSlideIdx].cam;
-        controller.setPreset(c.pos, c.target);
+        controller.setPreset(c.pos, c.target, true);
+      };
+
+      document.getElementById('btn-pins-toggle').onclick = () => {
+        pinsEnabled = !pinsEnabled;
+        const sw = document.getElementById('sw-pins');
+        sw.className = pinsEnabled ? 'ui-switch on' : 'ui-switch off';
       };
 
       document.getElementById('btn-layer-labels').onclick = () => {
         layerLabelsEnabled = !layerLabelsEnabled;
-        const btn = document.getElementById('btn-layer-labels');
-        btn.textContent = layerLabelsEnabled ? 'ป้ายชั้น: เปิด' : 'ป้ายชั้น: ปิด';
-        btn.classList.toggle('text-bp-cyan', layerLabelsEnabled);
-        btn.classList.toggle('text-bp-muted', !layerLabelsEnabled);
+        const sw = document.getElementById('sw-layers');
+        sw.className = layerLabelsEnabled ? 'ui-switch on' : 'ui-switch off';
       };
 
       document.getElementById('btn-shadow').onclick = () => {
         shadowsEnabled = !shadowsEnabled;
         renderer.shadowMap.enabled = shadowsEnabled;
         sunLight.castShadow = shadowsEnabled;
-        const btn = document.getElementById('btn-shadow');
-        btn.textContent = shadowsEnabled ? 'เงา: เปิด' : 'เงา: ปิด (ลื่นพิเศษ)';
-        btn.classList.toggle('text-bp-cyan', shadowsEnabled);
-        btn.classList.toggle('text-emerald-400', !shadowsEnabled);
+        const sw = document.getElementById('sw-shadow');
+        sw.className = shadowsEnabled ? 'ui-switch on' : 'ui-switch off';
         scene.traverse(obj => {
           if (obj.material) {
             if (Array.isArray(obj.material)) obj.material.forEach(m => m.needsUpdate = true);
