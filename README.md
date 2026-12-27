@@ -218,6 +218,13 @@
       to { opacity: 1; transform: translateY(0); }
     }
     .slide-anim { animation: fadeIn 0.22s ease forwards; }
+
+    body.h-screen { height: 100vh; height: 100dvh; }
+    #canvas-container canvas { touch-action: none; display: block; }
+    #canvas-container::after { content: ""; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 90px rgba(5,12,24,.38); }
+    button:focus-visible, input:focus-visible { outline: 2px solid #38bdf8; outline-offset: 2px; }
+    .slide-dot { position: relative; }
+    .slide-dot::after { content: ""; position: absolute; inset: -8px -4px; }
   </style>
 </head>
 <body class="h-screen flex flex-col overflow-hidden bg-[#050c18]">
@@ -257,7 +264,7 @@
           <span>ก่อนหน้า</span>
         </button>
 
-        <span class="hidden sm:inline text-[10px] text-slate-600 font-mono tracking-wide">← → สไลด์ · H ซ่อน UI</span>
+        <button id="btn-full" title="ลูกศร/Space เปลี่ยนสไลด์ · F เต็มจอ · H ซ่อน UI · R รีเซ็ตมุมกล้อง" class="px-3 py-1.5 rounded-lg text-xs text-slate-400 hover:text-white hover:bg-white/[0.06]">เต็มจอ (F)</button>
 
         <button id="btn-next" class="px-4 py-1.5 rounded-lg bg-sky-500/90 hover:bg-sky-400 disabled:opacity-25 disabled:cursor-not-allowed text-xs font-semibold text-slate-950 flex items-center gap-1.5 transition cursor-pointer">
           <span>ถัดไป</span>
@@ -927,7 +934,7 @@
         el.addEventListener('wheel', e => {
           e.preventDefault();
           this.setAutoRotate(false);
-          const s = e.deltaY > 0 ? 1.09 : 0.91;
+          const s = Math.exp(Math.max(-120, Math.min(120, e.deltaY)) * 0.0012);
           this.goalSpherical.radius = Math.max(this.minDist, Math.min(this.maxDist, this.goalSpherical.radius * s));
         }, { passive: false });
         el.addEventListener('touchstart', e => {
@@ -960,10 +967,11 @@
         if (this.autoRotate && !this.dragging) {
           this.goalSpherical.theta += this.autoRotateSpeed * dt;
         }
-        this.spherical.radius += (this.goalSpherical.radius - this.spherical.radius) * this.damping;
-        this.spherical.phi += (this.goalSpherical.phi - this.spherical.phi) * this.damping;
-        this.spherical.theta += (this.goalSpherical.theta - this.spherical.theta) * this.damping;
-        this.target.lerp(this.goalTarget, this.damping);
+        const k = 1 - Math.exp(-dt * 7); // same smoothness at any frame rate
+        this.spherical.radius += (this.goalSpherical.radius - this.spherical.radius) * k;
+        this.spherical.phi += (this.goalSpherical.phi - this.spherical.phi) * k;
+        this.spherical.theta += (this.goalSpherical.theta - this.spherical.theta) * k;
+        this.target.lerp(this.goalTarget, k);
         const off = new THREE.Vector3().setFromSpherical(this.spherical);
         this.camera.position.copy(this.target).add(off);
         this.camera.lookAt(this.target);
@@ -1139,6 +1147,73 @@
       renderer.domElement.style.height = '100%';
     }
 
+    let skyDome, nightGlow;
+    function addScenery() {
+      // gradient sky that follows the colours of each view mode
+      skyDome = new THREE.Mesh(new THREE.SphereGeometry(230, 24, 12), new THREE.ShaderMaterial({
+        side: THREE.BackSide, depthWrite: false,
+        uniforms: { top: { value: scene.background }, low: { value: scene.fog.color } },
+        vertexShader: 'varying float h; void main(){ h = normalize(position).y; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+        fragmentShader: 'uniform vec3 top; uniform vec3 low; varying float h; void main(){ gl_FragColor = vec4(mix(low, top*0.82, smoothstep(0.0,0.55,h)),1.0); }'
+      }));
+      scene.add(skyDome);
+
+      const d = new THREE.Object3D();
+      const many = (geo, mat, list, shadow) => {
+        const m = new THREE.InstancedMesh(geo, mat, list.length);
+        list.forEach(([x, y, z, sc = 1], i) => { d.position.set(x, y, z); d.scale.setScalar(sc); d.updateMatrix(); m.setMatrixAt(i, d.matrix); });
+        m.castShadow = !!shadow;
+        siteGroup.add(m);
+        return m;
+      };
+      const lambert = c => trackMat(new THREE.MeshLambertMaterial({ color: c }), true);
+
+      const trees = [];
+      for (let x = -40; x <= 44; x += 4.2) trees.push([x, 0, 29 + (x % 3) * 0.4]);
+      for (let z = -25; z <= 19; z += 4.4) trees.push([36.5, 0, z], [-34.5, 0, z]);
+      for (let x = -22; x <= 26; x += 4.8) trees.push([x, 0, -23]);
+      const size = i => 0.8 + ((i * 7) % 5) * 0.12;
+      many(new THREE.CylinderGeometry(0.13, 0.18, 1, 6), lambert(0x7c5a3a), trees.map((t, i) => [t[0], 0.5 * size(i), t[2], size(i)]));
+      many(new THREE.IcosahedronGeometry(0.95, 1), lambert(0x3f8f5a), trees.map((t, i) => [t[0], 1.55 * size(i), t[2], size(i)]), true);
+
+      // lane markings
+      const paint = lambert(0xf8fafc), h = [], v = [];
+      for (let x = -55; x <= 55; x += 3.4) h.push([x, -0.03, 24.5]);
+      for (let z = -40; z <= 20; z += 3.4) v.push([31.5, -0.03, z], [-29.5, -0.03, z]);
+      many(new THREE.BoxGeometry(1.6, 0.02, 0.16), paint, h);
+      many(new THREE.BoxGeometry(0.16, 0.02, 1.6), paint, v);
+
+      // street lamps, lit in night mode
+      const lamps = [];
+      for (let x = -24; x <= 26; x += 10) lamps.push([x, 0, 21.4]);
+      many(new THREE.CylinderGeometry(0.06, 0.08, 2.8, 6), lambert(0x475569), lamps.map(l => [l[0], 1.4, l[2]]));
+      many(new THREE.SphereGeometry(0.2, 8, 6), new THREE.MeshBasicMaterial({ color: 0xfff1b8 }), lamps.map(l => [l[0], 2.85, l[2]]));
+      nightGlow = many(new THREE.CircleGeometry(2.4, 20).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xffc85c, transparent: true, opacity: 0.22, blending: THREE.AdditiveBlending, depthWrite: false }), lamps.map(l => [l[0], 0.1, l[2]]));
+
+      // ambulances
+      const white = lambert(0xffffff), red = lambert(0xef4444), dark = lambert(0x1e293b);
+      const part = (g, w, hh, l, mat, x, y, z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, hh, l), mat); m.position.set(x, y, z); m.castShadow = true; g.add(m); };
+      [12, 16.5, 21].forEach(x => {
+        const a = new THREE.Group();
+        part(a, 1.9, 1, 1.15, white, -0.3, 0.85, 0);
+        part(a, 0.8, 0.7, 1.15, white, 1.05, 0.7, 0);
+        part(a, 1.92, 0.16, 1.17, red, -0.3, 0.8, 0);
+        part(a, 0.3, 0.14, 0.7, red, 0.3, 1.43, 0);
+        [-0.8, 0.9].forEach(wx => part(a, 0.42, 0.42, 1.25, dark, wx, 0.27, 0));
+        a.position.set(x, 0, 19.6);
+        siteGroup.add(a);
+      });
+
+      // crisp outlines on the large buildings
+      const edgeMat = new THREE.LineBasicMaterial({ color: 0x1e3a5f, transparent: true, opacity: 0.35 });
+      const big = [];
+      siteGroup.traverse(o => {
+        const g = o.isMesh && !o.isInstancedMesh && o.geometry.parameters;
+        if (g && g.width > 4 && g.height > 1.5) big.push(o);
+      });
+      big.forEach(o => o.add(new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry), edgeMat)));
+    }
+
     function initThree() {
       const container = document.getElementById('canvas-container');
       const wrap = document.getElementById('viewport-wrap');
@@ -1153,9 +1228,9 @@
       camera = new THREE.PerspectiveCamera(42, w / h, 0.3, 300);
 
       renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.shadowMap.enabled = true;
-      renderer.shadowMap.type = THREE.PCFShadowMap;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
       container.appendChild(renderer.domElement);
 
       // 3-Point Architectural Lighting (Lightweight & Bright)
@@ -1165,8 +1240,8 @@
       sunLight = new THREE.DirectionalLight(0xfffbeb, 1.15);
       sunLight.position.set(38, 52, 32);
       sunLight.castShadow = true;
-      sunLight.shadow.mapSize.width = 1024;
-      sunLight.shadow.mapSize.height = 1024;
+      sunLight.shadow.mapSize.width = 2048;
+      sunLight.shadow.mapSize.height = 2048;
       sunLight.shadow.camera.near = 8;
       sunLight.shadow.camera.far = 140;
       const d = 38;
@@ -1188,6 +1263,7 @@
       buildSiteGroup();
       buildModuleGroup();
       buildFoundationGroup();
+      addScenery();
 
       resizeRenderer();
       if (typeof ResizeObserver !== 'undefined') {
@@ -2518,7 +2594,10 @@
       const slide = SLIDES[currentSlideIdx];
       if (slide.id !== 7) tl.playing = false;
 
-      document.getElementById('slide-content').innerHTML = slide.render();
+      const pane = document.getElementById('slide-content');
+      pane.innerHTML = slide.render();
+      pane.scrollTop = 0;
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) pane.animate?.([{ opacity: 0, transform: 'translateX(-10px)' }, { opacity: 1, transform: 'none' }], { duration: 280, easing: 'ease-out' });
       document.getElementById('hud-scene-title').textContent = slide.hudTitle;
       document.getElementById('hud-legend').innerHTML = slide.legend.map(i => `
         <div class="flex items-center gap-2 py-0.5">
@@ -2661,6 +2740,8 @@
       const elapsed = clock.getElapsedTime();
 
       controller.update(dt);
+      skyDome.position.copy(camera.position);
+      nightGlow.visible = scene.background.getHex() === 0x071529;
 
       // Slide 4: Lightweight Flow Dots
       if (zoningOverlay.visible) {
@@ -2676,12 +2757,17 @@
       if (siteGroup.visible && cranesGroup.visible) {
         for (let i = 0; i < craneRigs.length; i++) {
           const r = craneRigs[i];
-          r.turret.rotation.y = r.baseRot + Math.sin(elapsed * r.speed + r.phase) * 0.42;
-          const cableLen = 2.4 + (Math.sin(elapsed * 1.15 + r.phase) * 0.5 + 0.5) * 4.8;
+          const u = (elapsed * 0.075 * (1 + i * 0.12) + i * 0.31) % 1;
+          const ease = (a, b) => { const t = Math.min(1, Math.max(0, (u - a) / (b - a))); return t * t * (3 - 2 * t); };
+          const down = ease(0, .15) - ease(.18, .34) + ease(.62, .76) - ease(.80, .90);
+          const slew = ease(.36, .60) - ease(.90, 1);
+          r.turret.rotation.y = r.baseRot - 0.55 + slew * 1.1;
+          const cableLen = 2.4 + down * 4.8;
           r.cable.scale.y = cableLen;
           r.cable.position.y = r.tipY - cableLen / 2;
           r.hoistBox.position.y = r.tipY - cableLen - 0.52;
-          r.hoistBox.rotation.y = Math.sin(elapsed * 0.9 + r.phase) * 0.25;
+          r.hoistBox.visible = u > .15 && u < .78;
+          r.hoistBox.rotation.y = Math.sin(elapsed * 1.6 + i) * 0.08 * (1 - down);
         }
       }
 
@@ -2809,11 +2895,21 @@
 
       document.getElementById('btn-prev').onclick = () => renderSlide(currentSlideIdx - 1);
       document.getElementById('btn-next').onclick = () => renderSlide(currentSlideIdx + 1);
+      const fullscreen = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
       window.addEventListener('keydown', e => {
-        if (e.key === 'ArrowRight') renderSlide(currentSlideIdx + 1);
-        if (e.key === 'ArrowLeft') renderSlide(currentSlideIdx - 1);
-        if (e.key === 'h' || e.key === 'H') toggle3DUI();
+        if (e.target.matches('input') || e.ctrlKey || e.metaKey || e.altKey) return;
+        const k = e.key;
+        if (k === ' ' && e.target.matches('button')) return;
+        if (['ArrowRight', 'PageDown', ' '].includes(k)) { e.preventDefault(); renderSlide(currentSlideIdx + 1); }
+        if (['ArrowLeft', 'PageUp'].includes(k)) { e.preventDefault(); renderSlide(currentSlideIdx - 1); }
+        if (k === 'Home') renderSlide(0);
+        if (k === 'End') renderSlide(SLIDES.length - 1);
+        if (e.code === 'KeyH') toggle3DUI();
+        if (e.code === 'KeyF') fullscreen();
+        if (e.code === 'KeyR') document.getElementById('btn-reset-cam').click();
       });
+      document.getElementById('btn-full').onclick = fullscreen;
+      renderer.domElement.addEventListener('dblclick', () => document.getElementById('btn-reset-cam').click());
 
       const resetBtn = document.getElementById('btn-reset-cam');
       controller.onAutoRotateChange = (active) => {
@@ -2858,6 +2954,11 @@
         initUI();
         setViewMode('pbr');
         renderSlide(0);
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          controller.spherical.radius = 80;
+          controller.spherical.phi = 0.45;
+          controller.spherical.theta -= 0.9;
+        }
         animate();
       } catch (err) {
         console.error(err);
